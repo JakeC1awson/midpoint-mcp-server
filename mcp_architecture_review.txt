@@ -1,0 +1,151 @@
+MidPoint MCP Architecture Review
+
+Reviewed against:
+https://modelcontextprotocol.info/docs/best-practices/
+
+Date:
+2026-03-24
+
+Implementation version reviewed:
+
+- FastMCP 3.1.1
+- Supports `stdio`, HTTP, and direct HTTPS runtime modes
+- Verified through local and Docker integration test runs
+
+Overall assessment
+
+The FastMCP 3.1.1-based server now follows the core architectural recommendations reasonably well for a focused, read-only MidPoint MCP integration:
+
+- Single responsibility:
+  The server stays narrowly focused on MidPoint object retrieval and summarization.
+- Configuration management:
+  MidPoint connection settings are externalized through environment variables and a local `.env` fallback.
+- Fail-safe behavior:
+  Read operations are defaulted to `options=raw`, the server exposes a lightweight health check, and internal stack traces are only returned when `MIDPOINT_MCP_DEBUG=true`.
+- User experience:
+  Raw tools remain available for full-fidelity data, while `describe_*` tools provide human-friendly output for natural-language clients.
+- Deployment flexibility:
+  The server now supports HTTP and direct HTTPS in addition to `stdio`, which is a better fit for remote IDE and agent integrations.
+
+What was improved in this pass
+
+- Added `midpoint_health_check` to support quick connectivity verification.
+- Added `midpoint_describe_object_by_name`.
+- Added `midpoint_describe_object_by_oid`.
+- Added `midpoint_describe_user_access`.
+- Updated server instructions so MCP clients know when to prefer summary tools versus raw tools.
+- Added `.env` loading directly in the server.
+- Reduced internal error detail exposure unless debug mode is enabled.
+- Added a repeatable live integration test harness and transcript capture.
+- Upgraded FastMCP to 3.1.1.
+- Added HTTP and direct HTTPS serving modes.
+- Added `/health` and `/health/details` HTTP routes.
+- Added Docker-based HTTP deployment support and remote MCP URL wiring.
+
+Best-practice alignment
+
+1. Single Responsibility Principle
+
+Status: Good
+
+The server is still a dedicated MidPoint integration. The summary tools do not broaden scope beyond the same MidPoint read-only domain; they are a presentation layer over the same data source.
+
+2. Defense in Depth Security Model
+
+Status: Partial, acceptable for local development
+
+Implemented:
+- Credentials come from env or `.env`, not hard-coded in code.
+- The server is read-only.
+- FastMCP tool signatures constrain tool arguments.
+- Internal tracebacks are hidden by default unless debug mode is enabled.
+- HTTPS can be enabled directly with certificate and key files.
+
+Still recommended for production:
+- Run only in trusted local or private-network environments.
+- Prefer TLS termination and access control at a reverse proxy when exposing HTTP remotely.
+- Add request-level authorization if this server is ever exposed beyond a single trusted MCP client.
+- Add audit logging for sensitive object reads.
+- Consider allow-listing endpoints per deployment.
+
+3. Fail-Safe Design Patterns
+
+Status: Good for current scope
+
+Implemented:
+- Reachability failures become structured MCP errors.
+- Health checks provide a simple dependency probe.
+- Summary tools degrade cleanly when no object is found.
+- HTTP mode exposes a basic liveness endpoint independent of MCP client negotiation.
+
+Still recommended for production:
+- Add retry/backoff policy for transient MidPoint failures.
+- Add circuit-breaker style dependency protection if load or instability becomes a concern.
+
+4. Configuration Management
+
+Status: Good
+
+Implemented:
+- Connection details, timeout, TLS verification, and debug mode are externalized.
+- Local `.env` support makes development easier without changing code.
+- Transport, host, port, stateless HTTP mode, and TLS certificate paths are externalized.
+
+Still recommended for production:
+- Move toward a typed config object with stricter validation for all settings.
+- Avoid storing credentials in plaintext `.env` outside local development.
+
+5. Comprehensive Error Handling
+
+Status: Good
+
+Implemented:
+- FastMCP tool errors are surfaced consistently for missing config, invalid input, and dependency failures.
+- MidPoint HTTP failures still include enough context for debugging and operational triage.
+
+Still recommended for production:
+- Introduce explicit internal error categories such as validation, dependency, and authorization for easier monitoring.
+- Normalize end-user error text further for remote HTTP clients.
+
+6. Monitoring and Health Checks
+
+Status: Partial
+
+Implemented:
+- Health-check tool.
+- `/health` and `/health/details` HTTP routes.
+- Repeatable live test script with captured request/response transcript.
+- Separate Docker transcript for remote/container validation.
+
+Still recommended for production:
+- Structured logs to stderr or a log sink.
+- Request counters and latency metrics.
+- Correlation/request IDs in logs.
+
+7. Testing Strategy
+
+Status: Good for integration coverage
+
+Implemented:
+- Live end-to-end test script that creates demo objects, assignments, and inducements.
+- Refreshed local transcript: `mcp_test_results.txt`
+- Refreshed Docker transcript: `mcp_test_results_docker.txt`
+- Transcripts show both raw tool output and user-facing summary output.
+
+Still recommended for production:
+- Add unit tests for summary formatting helpers.
+- Add regression tests for empty results and MidPoint error cases.
+- Add explicit HTTP client tests against the `/mcp` endpoint for supported IDE/client combinations.
+
+Recommended next steps
+
+- Add structured logging with request IDs.
+- Add optional caching for repeated lookups by OID or exact name.
+- Add per-tool timeout overrides for large MidPoint instances.
+- Add focused summary tools for common admin questions such as role membership expansion or service access explanation.
+- Add a reverse-proxy deployment example for TLS termination.
+- Document client compatibility expectations more explicitly: HTTP is recommended for remote clients, while `stdio` compatibility is client-dependent.
+
+Conclusion
+
+For a local or internal read-only MidPoint MCP server, the architecture is in good shape and materially closer to the MCP best-practices guidance after the FastMCP 3.1.1 upgrade and the move to HTTP/HTTPS support. The main remaining gaps are operational hardening items like logging, metrics, reverse-proxy/TLS deployment patterns, and stricter production security controls, not core correctness or MidPoint retrieval capability.

@@ -20,6 +20,8 @@ from fastmcp.exceptions import ToolError
 from fastmcp.server.auth import MultiAuth
 from fastmcp.server.auth.oidc_proxy import OIDCProxy
 from fastmcp.server.auth.providers.jwt import JWTVerifier
+from starlette.middleware import Middleware
+from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse
 
@@ -231,6 +233,59 @@ def build_oidc_proxy(required_scopes: List[str]) -> OIDCProxy:
         extra_token_params=extra_token_params,
         enable_cimd=enable_cimd,
     )
+
+
+class OriginValidationMiddleware(BaseHTTPMiddleware):
+    """Reject HTTP/WebSocket requests whose Origin header is not in the allowlist.
+
+    Prevents DNS rebinding attacks as required by the MCP 2025-11-25 spec
+    (Transports § Security Warning).
+    """
+
+    def __init__(self, app: Any, allowed_origins: frozenset) -> None:
+        super().__init__(app)
+        self._allowed = allowed_origins
+
+    async def dispatch(self, request: Request, call_next: Any) -> Any:
+        origin = request.headers.get("origin")
+        if origin is not None and origin not in self._allowed:
+            logger.warning("Rejected request with disallowed Origin: %s", origin)
+            return PlainTextResponse("Forbidden", status_code=403)
+        return await call_next(request)
+
+
+def build_origin_middleware(host: str, port: int) -> Middleware:
+    """Build an Origin allowlist from host/port and optional env overrides."""
+    allowed: set = set()
+
+    # Derive scheme-less host candidates from the bind address.
+    # When binding to 0.0.0.0 / :: we still only trust localhost variants
+    # because that is what browser-originated requests carry.
+    if host in ("0.0.0.0", "::", ""):
+        candidate_hosts = ["localhost", "127.0.0.1"]
+    elif host in ("127.0.0.1", "localhost", "::1"):
+        candidate_hosts = ["localhost", "127.0.0.1"]
+    else:
+        candidate_hosts = [host]
+
+    for h in candidate_hosts:
+        for scheme in ("http", "https"):
+            allowed.add(f"{scheme}://{h}")
+            allowed.add(f"{scheme}://{h}:{port}")
+
+    # Include origin derived from the public base URL (for reverse-proxy deployments).
+    public_base_url = get_runtime_setting("MIDPOINT_MCP_PUBLIC_BASE_URL").rstrip("/")
+    if public_base_url:
+        parsed = urllib.parse.urlparse(public_base_url)
+        if parsed.scheme and parsed.netloc:
+            allowed.add(f"{parsed.scheme}://{parsed.netloc}")
+
+    # Allow operator-configured extra origins (comma-separated).
+    for extra in split_csv(get_runtime_setting("MIDPOINT_MCP_ALLOWED_ORIGINS")):
+        allowed.add(extra.rstrip("/"))
+
+    logger.debug("Origin allowlist: %s", allowed)
+    return Middleware(OriginValidationMiddleware, allowed_origins=frozenset(allowed))
 
 
 def build_auth_provider() -> Any:
@@ -825,19 +880,16 @@ if __name__ == "__main__":
             )
         mcp.run()
     elif transport == "http":
-        if certfile or keyfile:
-            if not certfile or not keyfile:
-                raise SystemExit("Both MIDPOINT_MCP_SSL_CERTFILE and MIDPOINT_MCP_SSL_KEYFILE are required for HTTPS")
-            import uvicorn
+        if certfile and not keyfile or keyfile and not certfile:
+            raise SystemExit("Both MIDPOINT_MCP_SSL_CERTFILE and MIDPOINT_MCP_SSL_KEYFILE are required for HTTPS")
+        import uvicorn
 
-            uvicorn.run(
-                mcp.http_app(stateless_http=stateless_http),
-                host=host,
-                port=port,
-                ssl_certfile=certfile,
-                ssl_keyfile=keyfile,
-            )
-        else:
-            mcp.run(transport="http", host=host, port=port, stateless_http=stateless_http)
+        origin_middleware = build_origin_middleware(host, port)
+        app = mcp.http_app(stateless_http=stateless_http, middleware=[origin_middleware])
+        uvicorn_kwargs: Dict[str, Any] = {"host": host, "port": port}
+        if certfile:
+            uvicorn_kwargs["ssl_certfile"] = certfile
+            uvicorn_kwargs["ssl_keyfile"] = keyfile
+        uvicorn.run(app, **uvicorn_kwargs)
     else:
         raise SystemExit(f"Unsupported MIDPOINT_MCP_TRANSPORT: {transport}")

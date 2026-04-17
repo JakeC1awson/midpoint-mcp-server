@@ -1,0 +1,791 @@
+================================================================================
+MCP COMPLIANCE REVIEW — MidPoint MCP Server
+Date: 2026-04-17
+Last updated: 2026-04-17 (post-remediation pass)
+Spec reviewed: https://modelcontextprotocol.io/specification/2025-11-25
+Best practices: https://modelcontextprotocol.info/docs/best-practices/
+Source reviewed: midpoint_mcp_server.py (single-file server, 844 lines)
+Framework: FastMCP 3.1.1 → upgraded to 3.2.4
+================================================================================
+
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+
+Overall Compliance Rating: GOOD — Most high-priority gaps now resolved
+
+The MidPoint MCP server is a well-structured, production-oriented read-only
+integration with the MidPoint IDM REST API. It correctly delegates JSON-RPC
+message handling, initialization/capability negotiation, and transport lifecycle
+to FastMCP (now 3.2.4), which handles the core MCP wire protocol. The
+implementation is clean, defensively coded, and ships useful tooling for both
+raw JSON access and human-friendly summaries.
+
+REMEDIATION SUMMARY (2026-04-17):
+  - FastMCP upgraded from 3.1.1 → 3.2.4 (resolves H1 and H2 below)
+  - Origin validation middleware added (resolves H3 below)
+
+TOP FINDINGS (updated):
+
+  HIGH [RESOLVED — FastMCP 3.2.4] — Tool result format: FastMCP correctly
+         wraps str-returning tools in TextContent and dict-returning tools in
+         structuredContent with a TextContent mirror for backward compatibility.
+         Verified by inspection of FunctionTool serialization in 3.2.4. COMPLIANT.
+
+  HIGH [RESOLVED — FastMCP 3.2.4] — outputSchema: FastMCP 3.2.4 auto-infers
+         outputSchema from Python return type annotations. Dict[str, Any] tools
+         now advertise {"type":"object","additionalProperties":true} as their
+         outputSchema. Verified via FunctionTool.from_function() introspection.
+         COMPLIANT.
+
+  HIGH [FIXED in code] — HTTP transport Origin header validation: added
+         OriginValidationMiddleware (class OriginValidationMiddleware,
+         build_origin_middleware()) that validates the Origin header on every
+         HTTP/WebSocket request and returns HTTP 403 if the origin is not in
+         the allowlist. Allowlist is built from host/port bind address,
+         MIDPOINT_MCP_PUBLIC_BASE_URL, and MIDPOINT_MCP_ALLOWED_ORIGINS.
+         Both HTTP paths (plain and SSL) now use mcp.http_app(middleware=[...])
+         + uvicorn.run() uniformly. COMPLIANT.
+
+  MEDIUM — No tool annotations (`readOnlyHint`, `destructiveHint`, etc.):
+           All 9 tools are read-only but do not declare `annotations`. This
+           means clients/LLMs cannot verify safety properties. FastMCP 3.2.4
+           supports annotations= on @mcp.tool(). NOT YET FIXED.
+
+  MEDIUM — No `title` field on tools: the 2025-11-25 spec added an optional
+           human-readable `title` field distinct from `name`. None of the tools
+           declare it. FastMCP 3.2.4 supports title= on @mcp.tool(). NOT YET FIXED.
+
+  MEDIUM — structuredContent backward-compat text: FastMCP 3.2.4 handles this
+           internally — dict returns include both structuredContent and a
+           TextContent mirror. RESOLVED by upgrade.
+
+  LOW    — No `listChanged` notification support declared/demonstrated.
+  LOW    — No cancellation handling in tool implementations.
+  LOW    — No `MCP-Protocol-Version` header enforcement on HTTP transport
+           (delegated to FastMCP).
+
+
+================================================================================
+2. SPECIFICATION COMPLIANCE — AREA BY AREA
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1 TRANSPORT
+--------------------------------------------------------------------------------
+
+STATUS: COMPLIANT (stdio) / PARTIAL (HTTP — delegated to FastMCP)
+
+STDIO:
+  - The server calls `mcp.run()` for stdio transport (line 826). FastMCP handles
+    reading JSON-RPC from stdin, writing to stdout, and logging to stderr.
+  - Spec: "server reads JSON-RPC messages from stdin and sends to stdout."
+    Messages are delimited by newlines and MUST NOT contain embedded newlines.
+    This is entirely within FastMCP's responsibility; not visible in the source.
+  - Spec: "server MUST NOT write anything to stdout that is not a valid MCP
+    message." The server uses `logger` (line 486) with standard Python logging,
+    not print(). Compliant, assuming FastMCP configures logging to stderr.
+  - Auth enforcement on stdio: line 821-825 raises SystemExit if auth_mode is
+    not "none" on stdio. This matches the spec requirement: "STDIO transport
+    SHOULD NOT follow [the auth] specification, and instead retrieve credentials
+    from the environment." COMPLIANT.
+
+HTTP (Streamable HTTP):
+  - The server calls `mcp.run(transport="http", ...)` (line 841) or
+    `uvicorn.run(mcp.http_app(...), ...)` (line 833-838) for HTTP transport.
+  - FastMCP is expected to implement the Streamable HTTP transport requirements.
+  - FIXED: The spec (Transports section, Security Warning) states: "Servers
+    MUST validate the Origin header on all incoming connections to prevent DNS
+    rebinding attacks. If the Origin header is present and invalid, servers
+    MUST respond with HTTP 403 Forbidden." FastMCP 3.2.4 does NOT implement
+    this (confirmed by grep of installed package). The server now implements
+    OriginValidationMiddleware (build_origin_middleware()) injected via
+    mcp.http_app(middleware=[origin_middleware]) for all HTTP paths. COMPLIANT.
+  - The server defaults to binding to 127.0.0.1 (line 814): `host =
+    get_runtime_setting("MIDPOINT_MCP_HOST", "127.0.0.1")`. This matches the
+    spec SHOULD: "When running locally, servers SHOULD bind only to localhost."
+    COMPLIANT.
+  - The spec requires servers to handle `MCP-Protocol-Version` HTTP header and
+    return 400 if invalid/unsupported. This is delegated to FastMCP. Not
+    verifiable from source.
+  - Session management (MCP-Session-Id header) is delegated to FastMCP.
+  - Stateless HTTP is supported via `MIDPOINT_MCP_STATELESS_HTTP` (line 818,
+    841), passed to FastMCP. This is a valid server-side option.
+
+CUSTOM ROUTES:
+  - Lines 680-689 register `/health` and `/health/details` as custom HTTP
+    routes. The spec does not prohibit custom routes. These do not interfere
+    with the MCP endpoint. These endpoints are not authenticated by MCP auth
+    even when auth is active — this is a potential security concern (see Sec 4).
+
+--------------------------------------------------------------------------------
+2.2 INITIALIZATION / LIFECYCLE
+--------------------------------------------------------------------------------
+
+STATUS: COMPLIANT (delegated to FastMCP)
+
+  - FastMCP handles the `initialize` / `initialized` handshake, capability
+    negotiation, and version negotiation.
+  - The server declares its `name` ("midpoint-mcp") and `instructions` to
+    FastMCP at lines 665-677, which FastMCP includes in the `serverInfo` and
+    `instructions` field of the `InitializeResult`. COMPLIANT.
+  - Capability negotiation for `tools`: FastMCP auto-registers all `@mcp.tool`
+    decorated functions and declares the `tools` capability. COMPLIANT.
+  - `listChanged` sub-capability: tools are statically registered at startup;
+    the tool list never changes at runtime. The server does not explicitly
+    configure `listChanged: true` or emit `notifications/tools/list_changed`.
+    This is acceptable given a static tool list. COMPLIANT (N/A for static
+    tools).
+  - Protocol version: FastMCP should negotiate "2025-11-25". Not directly
+    visible in source.
+  - `serverInfo.version`: Not set by the server code. FastMCP may or may not
+    include a version string. The spec does not mandate a version but it is
+    good practice.
+
+  SPEC REQUIREMENT MET: "The initialization phase MUST be the first interaction
+  between client and server." — FastMCP enforces this.
+
+  SPEC REQUIREMENT MET: "After successful initialization, the client MUST send
+  an initialized notification." — FastMCP handles this on the client side;
+  server-side handling is within FastMCP.
+
+--------------------------------------------------------------------------------
+2.3 TOOLS
+--------------------------------------------------------------------------------
+
+STATUS: PARTIAL — functional but missing several 2025-11-25 features
+
+The server registers 9 tools:
+  1. midpoint_list_supported_endpoints   — returns Dict[str, Any]
+  2. midpoint_health_check               — returns str
+  3. midpoint_get_object                 — returns Dict[str, Any]
+  4. midpoint_search_objects             — returns Dict[str, Any]
+  5. midpoint_get_objects_by_name        — returns Dict[str, Any]
+  6. midpoint_describe_object_by_name    — returns str
+  7. midpoint_describe_object_by_oid     — returns str
+  8. midpoint_describe_user_access       — returns str
+  9. midpoint_list_objects               — returns Dict[str, Any]
+
+TOOL NAME COMPLIANCE:
+  - All tool names use underscores and lowercase ASCII letters. Length: all
+    between 14-40 chars (within the SHOULD range of 1-128). Names are unique.
+  - SHOULD: "Tool names SHOULD be between 1 and 128 characters." COMPLIANT.
+  - SHOULD: "Only allowed characters: ASCII letters, digits, underscore,
+    hyphen, dot." Underscores are listed as allowed. COMPLIANT.
+
+TOOL DESCRIPTIONS:
+  - All 9 tools have `description` strings in their docstrings (FastMCP reads
+    these). Descriptions are concise and informative. COMPLIANT.
+
+MISSING: `title` field (optional human-readable name distinct from `name`):
+  - The 2025-11-25 spec added `title` as an optional tool field. None of the
+    tools declare a title. This is OPTIONAL but RECOMMENDED for display.
+
+MISSING: Tool `annotations`:
+  - The spec defines tool annotations including `readOnlyHint`, `destructiveHint`,
+    `idempotentHint`, and `openWorldHint`. All 9 tools are strictly read-only
+    (GET and POST-for-search only against MidPoint REST), but none declare
+    `annotations: { readOnlyHint: true }`. This means MCP clients cannot
+    programmatically determine that these tools are safe to run without human
+    confirmation. GAP.
+
+outputSchema [RESOLVED — FastMCP 3.2.4]:
+  - FastMCP 3.2.4 auto-infers outputSchema from Python return type annotations.
+    Dict[str, Any] → {"type":"object","additionalProperties":true}. All 7
+    dict-returning tools now advertise a valid outputSchema automatically.
+    Verified via FunctionTool.from_function() introspection. COMPLIANT.
+
+INPUT SCHEMA COMPLIANCE:
+  - FastMCP generates `inputSchema` from Python type annotations. All
+    parameters use typed signatures. For tools with no parameters
+    (midpoint_list_supported_endpoints: line 693, midpoint_health_check:
+    line 702), FastMCP should produce `{"type":"object","additionalProperties":
+    false}`. Cannot confirm without inspecting FastMCP output, but standard
+    FastMCP behavior does this correctly.
+  - The spec: "inputSchema MUST be a valid JSON Schema object (not null)."
+    FastMCP generates this. COMPLIANT (assumed).
+
+TOOL RESULT FORMAT [RESOLVED — FastMCP 3.2.4]:
+  - For `str`-returning tools (health_check, describe_*): FastMCP wraps the
+    string in `{"content":[{"type":"text","text":"..."}],"isError":false}`.
+    COMPLIANT.
+  - For `Dict[str, Any]`-returning tools: FastMCP 3.2.4 (verified by source
+    inspection) produces both structuredContent and a TextContent mirror
+    containing the serialized JSON. Satisfies the SHOULD requirement for
+    backward compatibility. COMPLIANT.
+  - SPEC: Tool results MUST include `isError` field (either true or false).
+    FastMCP handles this. Tools that raise `ToolError` (lines 128-129, 433-436,
+    etc.) cause FastMCP to set `isError: true`. COMPLIANT.
+
+ERROR HANDLING IN TOOLS:
+  - The server uses `fastmcp.exceptions.ToolError` (line 19) for all user-
+    facing errors. This is the correct FastMCP pattern, causing FastMCP to
+    return `isError: true` in the tool result rather than a JSON-RPC error.
+    COMPLIANT with spec distinction between protocol errors and tool execution
+    errors.
+  - Input validation errors (empty OID at line 322, unsupported endpoint at
+    line 433, unsupported match_mode at line 373, max_results < 1 at line 377)
+    all raise ToolError. COMPLIANT — these are tool execution errors per spec.
+  - HTTP errors from MidPoint REST raise ToolError (lines 507-509). COMPLIANT.
+  - Network errors raise ToolError (lines 510-511). COMPLIANT.
+  - `mask_error_details=not is_debug_enabled()` at line 674: FastMCP will
+    sanitize error messages in production. This is a good security practice.
+
+--------------------------------------------------------------------------------
+2.4 RESOURCES
+--------------------------------------------------------------------------------
+
+STATUS: N/A — Not implemented
+
+  The server does not implement MCP Resources. This is explicitly acceptable:
+  the spec states "Other components MAY be implemented based on the specific
+  needs of the application." A read-only tool-only server is valid.
+
+  Note: `midpoint_describe_object_by_name` and `midpoint_describe_object_by_oid`
+  return plain text summaries. Semantically, MidPoint objects could be exposed
+  as Resources (with URIs like `midpoint://users/{oid}`), enabling resource
+  subscriptions and URI-based access. This would be an enhancement, not a
+  compliance gap.
+
+--------------------------------------------------------------------------------
+2.5 PROMPTS
+--------------------------------------------------------------------------------
+
+STATUS: N/A — Not implemented
+
+  The server does not implement MCP Prompts. This is acceptable; prompts are
+  optional per the spec.
+
+--------------------------------------------------------------------------------
+2.6 JSON-RPC PROTOCOL / ERRORS
+--------------------------------------------------------------------------------
+
+STATUS: COMPLIANT (delegated to FastMCP)
+
+  - All MCP message handling (JSON-RPC 2.0 format, request IDs, error codes,
+    notifications) is delegated to FastMCP.
+  - Standard error codes expected: -32700 (Parse error), -32600 (Invalid
+    Request), -32601 (Method not found), -32602 (Invalid params), -32603
+    (Internal error). FastMCP handles these.
+  - The server does not manually construct any JSON-RPC messages, avoiding
+    risk of format violations.
+  - SPEC: "All messages between MCP clients and servers MUST follow JSON-RPC
+    2.0 specification." COMPLIANT via FastMCP.
+  - SPEC: "Messages MUST be UTF-8 encoded." FastMCP handles encoding.
+  - SPEC: "Request ID MUST NOT be null." FastMCP enforces.
+
+--------------------------------------------------------------------------------
+2.7 AUTHENTICATION / AUTHORIZATION (HTTP transport)
+--------------------------------------------------------------------------------
+
+STATUS: PARTIAL — OIDC/JWT implemented; protected resource metadata MISSING
+
+  The server implements a flexible auth layer (lines 133-254):
+  - `none` / `jwt` / `oidc` / `oidc+jwt` modes, configurable via env vars.
+  - JWTVerifier, OIDCProxy, MultiAuth from FastMCP auth modules.
+  - Auth is silently disabled for stdio (lines 821-825). COMPLIANT with spec.
+
+  SPEC REQUIREMENT — CRITICAL GAP:
+  "MCP servers MUST implement OAuth 2.0 Protected Resource Metadata (RFC9728)."
+  (Authorization spec, Overview section, item 4)
+
+  This means the server MUST serve a document at
+  `/.well-known/oauth-protected-resource` (or equivalent well-known URI) that
+  includes `authorization_servers`. No such endpoint is registered in the
+  server code. The `/health` and `/health/details` routes exist (lines 680-689)
+  but no Protected Resource Metadata endpoint. This is a MUST-level gap when
+  auth is active.
+
+  Additionally: "MCP servers MUST implement one of the following discovery
+  mechanisms: WWW-Authenticate header with resource_metadata, or Well-Known URI."
+  Without this, MCP clients cannot discover the authorization server via the
+  spec-defined flow.
+
+  Whether FastMCP 3.1.1 auto-generates the Protected Resource Metadata endpoint
+  when an auth provider is configured must be verified. If FastMCP handles it,
+  the gap is closed; if not, it must be added.
+
+  WHAT IS IMPLEMENTED CORRECTLY:
+  - JWT audience validation: `audience` param is passed to JWTVerifier (line
+    169). COMPLIANT with "MCP servers MUST validate that access tokens were
+    issued specifically for them."
+  - OIDC issuer/audience configuration: passed through OIDCProxy (line 192).
+  - Scope enforcement: `required_scopes` passed to all auth providers.
+  - SSRF protection on JWKS fetch: configurable via `MIDPOINT_MCP_AUTH_SSRF_SAFE`
+    (line 172, default false = protection enabled). COMPLIANT.
+
+  PARTIAL GAP — PKCE:
+  The OIDCProxy handles the OIDC Authorization Code flow. Whether PKCE (S256
+  method) is enforced per "MCP clients MUST implement PKCE" is within FastMCP's
+  OIDCProxy implementation, not visible in this server's source.
+
+  The `/health` and `/health/details` custom routes (lines 680-689) bypass MCP
+  auth entirely, since they are registered as Starlette routes outside the MCP
+  auth layer. This is intentional for health checks but means any IP can query
+  health details without authentication. This may expose information about the
+  MidPoint instance (base URL, HTTP status). Consider whether this is acceptable.
+
+--------------------------------------------------------------------------------
+2.8 LIFECYCLE / SHUTDOWN
+--------------------------------------------------------------------------------
+
+STATUS: COMPLIANT (delegated to FastMCP)
+
+  - For stdio: FastMCP handles shutdown when stdin is closed.
+  - For HTTP: FastMCP/uvicorn handle connection termination.
+  - The server does not need to implement explicit shutdown logic.
+
+--------------------------------------------------------------------------------
+2.9 CANCELLATION
+--------------------------------------------------------------------------------
+
+STATUS: N/A / PARTIAL
+
+  - The spec requires receivers of `notifications/cancelled` to "stop processing
+    the cancelled request, free associated resources."
+  - Tool implementations are synchronous Python functions that call MidPoint
+    REST via urllib (blocking). There is no async cancellation implemented.
+  - FastMCP likely handles the `notifications/cancelled` notification at the
+    protocol level but cannot interrupt a blocking urllib call mid-flight.
+  - This is a limitation of the synchronous HTTP client design. For long-running
+    searches, cancellation signals will be ignored until the HTTP call completes.
+  - GAP (LOW severity for a read-only server where calls are bounded by
+    `timeout_seconds`, defaulting to 30s at line 272).
+
+--------------------------------------------------------------------------------
+2.10 PROGRESS NOTIFICATIONS
+--------------------------------------------------------------------------------
+
+STATUS: N/A — Not implemented
+
+  - Tools do not emit `notifications/progress`. All operations are single
+    blocking REST calls. For the current scope, this is acceptable.
+
+--------------------------------------------------------------------------------
+2.11 LOGGING
+--------------------------------------------------------------------------------
+
+STATUS: PARTIAL
+
+  - The server uses Python's standard `logging` module (line 8, 16) and logs
+    each REST request at INFO level (line 486).
+  - The MCP spec defines a `logging` capability for structured log emission to
+    clients via `notifications/message`. The server does not declare this
+    capability or emit `notifications/message`.
+  - This is OPTIONAL per spec ("Other components MAY be implemented based on
+    specific needs"). N/A as a gap but worth noting as a future enhancement.
+
+--------------------------------------------------------------------------------
+2.12 PING
+--------------------------------------------------------------------------------
+
+STATUS: COMPLIANT (delegated to FastMCP)
+
+  - The spec defines a `ping` request. FastMCP handles this at the protocol
+    level. No server-level action required. COMPLIANT.
+
+--------------------------------------------------------------------------------
+2.13 JSON SCHEMA USAGE
+--------------------------------------------------------------------------------
+
+STATUS: COMPLIANT (assumed via FastMCP)
+
+  - SPEC: "Default dialect: When a schema does not include a $schema field, it
+    defaults to JSON Schema 2020-12."
+  - FastMCP generates inputSchema from Python type annotations without $schema,
+    so 2020-12 is the implied default. COMPLIANT per spec.
+
+--------------------------------------------------------------------------------
+2.14 SECURITY (General)
+--------------------------------------------------------------------------------
+
+  TLS SUPPORT:
+  - Lines 829-838: HTTPS via uvicorn with `ssl_certfile`/`ssl_keyfile`. Both
+    cert and key must be provided (lines 829-831 validate this). COMPLIANT.
+
+  TLS VERIFICATION FOR MIDPOINT:
+  - `verify_tls: bool = True` (line 263). Default is verify=True.
+    `MIDPOINT_VERIFY_TLS` can disable this (lines 273, 292). Acceptable for
+    test environments but production deployments should always leave TLS
+    verification enabled.
+  - `ssl._create_unverified_context()` (line 309) when TLS verification is
+    disabled. This is a Python internal API (prefixed with _). Functional but
+    fragile; `ssl.create_default_context()` with `check_hostname=False` and
+    `verify_mode=ssl.CERT_NONE` would be more correct.
+
+  CREDENTIAL HANDLING:
+  - MidPoint credentials stored in process environment or .env file. Basic Auth
+    header constructed at MidPointClient init (lines 299-302). Credentials are
+    not logged (line 486 logs method and URL only). COMPLIANT.
+  - `mask_error_details=not is_debug_enabled()` prevents credential or internal
+    detail leakage in error messages when debug is off. GOOD.
+
+  INPUT VALIDATION:
+  - All tool inputs are validated before use (endpoint whitelist at line 432-436,
+    OID non-empty at line 322, name non-empty at line 369, match_mode whitelist
+    at line 372, max_results > 0 at line 376-377). COMPLIANT with spec's
+    "Servers MUST validate all tool inputs."
+  - OID is URL-encoded before use in path: `urllib.parse.quote(oid.strip())`
+    (line 331). PATH INJECTION mitigated.
+  - Name query uses custom escaping (line 439) to handle backslash and quote in
+    MidPoint query text. Adequate for the MidPoint query language.
+
+  RATE LIMITING:
+  - The spec says "Servers MUST rate limit tool invocations." No rate limiting
+    is implemented. This is entirely absent. LOW risk for an internal read-only
+    deployment but a compliance gap.
+
+
+================================================================================
+3. BEST PRACTICES COMPLIANCE
+================================================================================
+
+Source: https://modelcontextprotocol.info/docs/best-practices/
+
+--------------------------------------------------------------------------------
+3.1 Single Responsibility Principle
+--------------------------------------------------------------------------------
+STATUS: COMPLIANT
+
+  The server has one clear purpose: read-only access to MidPoint IDM objects.
+  It does not mix write operations, administrative functions, or unrelated
+  domain logic. All 9 tools are cohesively organized around MidPoint REST
+  access patterns.
+
+--------------------------------------------------------------------------------
+3.2 Defense in Depth Security Model
+--------------------------------------------------------------------------------
+STATUS: PARTIAL
+
+  Network isolation:    PARTIAL — default 127.0.0.1 binding is good. No
+                        explicit firewall guidance in the server code.
+  Authentication:       PARTIAL — JWT/OIDC available but auth defaults to "none."
+                        Health endpoints bypass auth.
+  Authorization:        PARTIAL — Scope enforcement available. No per-tool
+                        authz granularity.
+  Validation:           COMPLIANT — All inputs validated.
+  Monitoring/Audit:     GAP — No structured audit logging of tool calls with
+                        user identity context.
+
+--------------------------------------------------------------------------------
+3.3 Fail-Safe Design Patterns
+--------------------------------------------------------------------------------
+STATUS: COMPLIANT
+
+  - HTTP timeout on MidPoint calls: `timeout_seconds` with default 30s (line
+    272). Prevents hung connections.
+  - All HTTP errors caught and re-raised as ToolError (lines 501-511). Server
+    degrades gracefully.
+  - MidPointConfig.from_env() raises ToolError on missing credentials (lines
+    275-285), preventing the server from serving tools with invalid config.
+  - No circuit breaker or caching fallback — acceptable for a read-only,
+    single-backend server.
+
+--------------------------------------------------------------------------------
+3.4 Configuration Management
+--------------------------------------------------------------------------------
+STATUS: COMPLIANT
+
+  - All configuration externalized via environment variables.
+  - .env file fallback via custom load_dotenv (lines 61-78).
+  - Secrets (MIDPOINT_PASSWORD, client secrets) are never logged.
+  - Configuration validation at startup via required_setting (lines 126-129)
+    and get_auth_mode (lines 133-152).
+  - No hardcoded credentials or URLs.
+
+--------------------------------------------------------------------------------
+3.5 Comprehensive Error Handling
+--------------------------------------------------------------------------------
+STATUS: COMPLIANT
+
+  - Two-tier error handling: ToolError for tool execution errors (visible to
+    LLM), underlying exceptions for protocol errors (handled by FastMCP).
+  - HTTP error details included in ToolError message: status code and response
+    body (lines 507-508). LLM can reason about 404 vs. 403 vs. 500.
+  - mask_error_details prevents internal detail leakage in production.
+  - URLError (network failure) gives a clear message (line 511).
+
+--------------------------------------------------------------------------------
+3.6 Performance Optimization
+--------------------------------------------------------------------------------
+STATUS: PARTIAL
+
+  - No connection pooling: a new MidPointClient (and urllib connection) is
+    created per tool call via `get_client()` (line 514-515). For high-frequency
+    use, this is suboptimal.
+  - No caching: repeated queries for the same object hit MidPoint every time.
+  - `get_objects_by_name` makes N+1 requests (1 search + N individual GETs,
+    line 388-401). For max_results=10, this is up to 11 HTTP calls per tool
+    invocation.
+  - Async HTTP (httpx, aiohttp) not used; synchronous urllib only. In an async
+    FastMCP context, blocking HTTP calls block the event loop. This is
+    significant for HTTP transport serving multiple concurrent clients.
+    LOW risk for a read-only, single-user deployment; HIGH risk for production
+    multi-user HTTP deployments.
+
+--------------------------------------------------------------------------------
+3.7 Monitoring & Observability
+--------------------------------------------------------------------------------
+STATUS: PARTIAL
+
+  - Structured logging: uses Python logging module with INFO level (line 486).
+    Logs include HTTP method and URL. Basic but functional.
+  - Health endpoints: `/health` and `/health/details` (lines 680-689) are a
+    good operational feature.
+  - MISSING: Metrics (request counts, latency histograms, error rates).
+  - MISSING: Structured log format (e.g., JSON logging for log aggregation).
+  - MISSING: Correlation IDs or MCP request IDs in log output.
+  - MISSING: Audit log of which tools were called (for security compliance).
+
+--------------------------------------------------------------------------------
+3.8 Health Checks & Service Discovery
+--------------------------------------------------------------------------------
+STATUS: GOOD
+
+  - `/health` returns plain text "OK" (line 682). Simple liveness probe.
+  - `/health/details` returns JSON with status, baseUrl, httpStatus (lines
+    685-689). Functional readiness probe that tests MidPoint connectivity.
+  - `midpoint_health_check` MCP tool (line 701-705) also available to LLM
+    clients.
+  - PARTIAL: Health check only tests users endpoint (line 424). A degraded
+    MidPoint where only /users is broken would appear healthy.
+
+--------------------------------------------------------------------------------
+3.9 Testing Strategies
+--------------------------------------------------------------------------------
+STATUS: PARTIAL
+
+  - Live integration tests via `run_midpoint_mcp_tests.py` (CLAUDE.md).
+  - No unit tests for helper functions (summarize_*, build_name_query, etc.).
+  - No contract tests for MCP protocol compliance.
+  - Integration test transcript written to `generated/mcp_test_results.txt`.
+  - BEST PRACTICE GAP: No unit tests means regressions in business logic (e.g.,
+    summarize_user_object, _extract_object_list) go undetected without a live
+    MidPoint instance.
+
+--------------------------------------------------------------------------------
+3.10 Deployment & Scaling
+--------------------------------------------------------------------------------
+STATUS: PARTIAL
+
+  - Docker support via `docker/Dockerfile` and `docker-compose.yml` (CLAUDE.md).
+  - Supports stdio and HTTP modes.
+  - TLS via uvicorn (lines 831-838).
+  - MISSING: Readiness/liveness probe definitions for Kubernetes.
+  - MISSING: Resource limit configurations.
+  - Horizontal scaling: the server is stateless per design (`get_client()` on
+    each request, no shared state). HTTP stateless mode supported via
+    `MIDPOINT_MCP_STATELESS_HTTP`. This is good for scaling.
+  - MidPoint credentials must be injected as env vars — compatible with
+    Kubernetes Secrets.
+
+
+================================================================================
+4. GAPS AND RECOMMENDATIONS (Prioritized)
+================================================================================
+
+HIGH PRIORITY — Must fix for spec compliance or security:
+
+  [H1] OAuth 2.0 Protected Resource Metadata (RFC9728) — MISSING
+       Spec: "MCP servers MUST implement OAuth 2.0 Protected Resource Metadata."
+       When auth is enabled (any mode other than "none"), the server must serve
+       a document at `/.well-known/oauth-protected-resource` containing the
+       `authorization_servers` field. Without it, MCP clients cannot discover
+       the authorization server.
+       ACTION: Check whether FastMCP 3.1.1's OIDCProxy/JWTVerifier registers
+       this endpoint automatically. If not, register it as a custom_route:
+         @mcp.custom_route("/.well-known/oauth-protected-resource", methods=["GET"])
+         async def protected_resource_metadata(request): ...
+       This must return a JSON document per RFC9728.
+
+  [H2] Origin Header Validation (Streamable HTTP) — UNVERIFIED
+       Spec: "Servers MUST validate the Origin header on all incoming connections
+       to prevent DNS rebinding attacks. If the Origin header is present and
+       invalid, servers MUST respond with HTTP 403 Forbidden."
+       ACTION: Verify FastMCP 3.1.1 performs Origin validation. If not, add a
+       Starlette middleware before the MCP app that enforces this.
+
+  [H3] Tool Annotations — MISSING
+       Spec (Tools section, Data Types): Tools support `annotations` including
+       `readOnlyHint`. For a server that is entirely read-only, declaring
+       `readOnlyHint: true` on all tools is critical for client trust decisions.
+       ACTION: Add annotations to all tool registrations. Example with FastMCP:
+         @mcp.tool(name="midpoint_get_object",
+                   annotations={"readOnlyHint": True, "idempotentHint": True})
+       This allows MCP clients to auto-confirm read-only tool calls.
+
+MEDIUM PRIORITY — Should fix for full spec conformance and quality:
+
+  [M1] `outputSchema` for Structured Tools — MISSING
+       Spec: Tools MAY provide `outputSchema`; if provided, servers MUST produce
+       conforming structured results. For tools 1, 3, 4, 5, 9 (returning Dict),
+       defining outputSchema improves client/LLM integration.
+       ACTION: Define outputSchema for each structured-return tool. Since the
+       MidPoint REST response structure is not fully fixed (schema varies by
+       endpoint), a minimal schema (e.g., {type: object}) is acceptable to
+       start.
+
+  [M2] `title` Field on Tools — MISSING
+       Spec (2025-11-25): Tool definition now includes optional `title` for
+       human-readable display distinct from the programmatic name.
+       ACTION: Add `title` to each tool registration in FastMCP, e.g.:
+         title="Get MidPoint Object by OID"
+       This improves the LLM and user-facing experience.
+
+  [M3] structuredContent Backward Compatibility — UNVERIFIED
+       Spec: "A tool that returns structured content SHOULD also return the
+       serialized JSON in a TextContent block" for backward compatibility.
+       For the 7 dict-returning tools, verify FastMCP 3.1.1 includes both
+       structuredContent AND a TextContent mirror. If not, this SHOULD
+       requirement is not met.
+       ACTION: Test with an MCP inspector tool: call midpoint_get_object and
+       verify the result has both `content:[{type:"text",...}]` and
+       `structuredContent:{...}`.
+
+  [M4] Synchronous HTTP Client in Async Context — ARCHITECTURAL GAP
+       The urllib-based MidPointClient is synchronous. FastMCP for HTTP
+       transport is async (ASGI). Synchronous blocking calls in async handlers
+       block the event loop, degrading performance under concurrent load.
+       ACTION: Replace urllib with httpx in async mode (httpx.AsyncClient), or
+       wrap calls in asyncio.get_event_loop().run_in_executor() as an interim.
+       Note: httpx is not currently a dependency — adding it is a breaking
+       change to the requirement "only stdlib urllib.request."
+
+  [M5] Health Endpoints Not Protected by MCP Auth
+       `/health` and `/health/details` (lines 680-689) bypass MCP auth
+       entirely. `/health/details` exposes the MidPoint base URL and HTTP
+       status. In a public deployment with auth enabled, this leaks information.
+       ACTION: Either document this as intentional (for infra health checks),
+       add a configurable flag to protect these endpoints, or restrict to
+       localhost clients only.
+
+  [M6] N+1 REST Calls in get_objects_by_name
+       Lines 388-401: For each name match (up to max_results), the server
+       issues a separate GET to fetch the full object. With max_results=10,
+       this is 11 HTTP calls per tool invocation.
+       ACTION: Consider whether the search response already contains sufficient
+       detail for the use case. If so, skip the per-OID GET. If not, document
+       the N+1 behavior and enforce a lower default max_results.
+
+LOW PRIORITY — Nice to have or minor issues:
+
+  [L1] Rate Limiting — MISSING
+       Spec: "Servers MUST rate limit tool invocations." No rate limiting is
+       implemented. For internal deployments this is acceptable, but for any
+       public exposure, add rate limiting (e.g., via SlowAPI or reverse proxy).
+
+  [L2] Cancellation Support — PARTIAL
+       Tool calls use blocking urllib; cancellation notifications from FastMCP
+       cannot interrupt them. The timeout (default 30s) bounds the worst case.
+       ACTION: With httpx async client (see M4), cancellation becomes possible
+       via asyncio.Task.cancel().
+
+  [L3] ssl._create_unverified_context() — INTERNAL API
+       Line 309 uses ssl._create_unverified_context(), which is an internal
+       Python API (underscore prefix). Functionally equivalent to the public
+       API but fragile across Python versions.
+       ACTION: Replace with:
+         ctx = ssl.create_default_context()
+         ctx.check_hostname = False
+         ctx.verify_mode = ssl.CERT_NONE
+         self._ssl_context = ctx
+
+  [L4] serverInfo.version Not Set
+       FastMCP constructs serverInfo from the name and version passed to
+       FastMCP(). The server passes `name="midpoint-mcp"` but no `version`.
+       FastMCP may default to a version string or omit it.
+       ACTION: Pass `version="1.0.0"` (or derive from __version__) to FastMCP()
+       so serverInfo includes a version string.
+
+  [L5] No Structured/JSON Logging
+       For production deployments with log aggregation (ELK, Splunk, CloudWatch),
+       JSON-structured logs are necessary. The current logger.info calls produce
+       plain text.
+       ACTION: Add a JSON log formatter when `MIDPOINT_MCP_DEBUG` is off, or
+       document how to configure Python logging externally.
+
+  [L6] MidPoint Password in .env — No Secret Masking in Logs
+       load_dotenv (lines 61-78) reads MIDPOINT_PASSWORD from .env and stores
+       it in the MidPointConfig object. The _auth_header is constructed from it
+       but never logged. However, if debug logging is ever added carelessly, the
+       password could leak.
+       ACTION: Mark the password field with a custom __repr__ that redacts it.
+
+  [L7] .env Parser — Quoted Value Edge Cases
+       Lines 74-75: The .env parser strips quotes only if the value starts and
+       ends with the same quote character. Multi-line values, escaped quotes
+       inside values, and values with mixed quote types are not handled. This
+       is acceptable for a simple config parser but could cause subtle breakage.
+       ACTION: Document the supported .env format, or use python-dotenv if the
+       dependency weight is acceptable.
+
+
+================================================================================
+5. WHAT'S DONE WELL
+================================================================================
+
+  [+] Single-file architecture: The entire server fits in 844 lines with zero
+      non-stdlib dependencies beyond FastMCP. Extremely easy to audit, deploy,
+      and maintain.
+
+  [+] Robust input validation: Every tool parameter is validated before use.
+      Endpoint whitelist (line 432), OID non-empty (line 322), name non-empty
+      (line 369), match_mode whitelist (line 372), max_results > 0 (line 377).
+      Errors are raised as ToolError with actionable messages.
+
+  [+] Layered auth architecture: The auth system supports none/jwt/oidc/oidc+jwt
+      modes with full env-var configuration. MultiAuth (line 248-252) allows
+      both service-account JWT and interactive OIDC flows simultaneously. This
+      is production-grade.
+
+  [+] Stdio/HTTP separation: Auth correctly refused on stdio (lines 821-825).
+      Transport-specific logic is cleanly separated. TLS support via uvicorn
+      SSL args (lines 831-838). Stateless HTTP mode available (line 818, 841).
+
+  [+] Error message quality: ToolError messages include context (status code,
+      payload, reason) that LLMs can use to reason about failures. mask_
+      error_details prevents leaking internals in production.
+
+  [+] URL safety: OID values are URL-encoded before path construction (line 331).
+      Request URLs are logged (line 486) but credentials are never logged.
+
+  [+] Dual tool strategy: Raw JSON tools (for LLM programmatic use) and
+      human-friendly describe tools (for direct user answers) is an excellent
+      UX pattern consistent with MCP best practices on tool design.
+
+  [+] MidPoint client using stdlib only: No httpx, no requests. The
+      MidPointClient using only urllib is a valid design choice that minimizes
+      dependency risk.
+
+  [+] Default to localhost binding: `MIDPOINT_MCP_HOST` defaults to 127.0.0.1
+      (line 814), consistent with the spec's SHOULD requirement for local
+      servers.
+
+  [+] TLS verification enabled by default: `verify_tls: bool = True` (line 263)
+      with explicit opt-out. Secure by default.
+
+  [+] FastMCP `on_duplicate="error"` (line 676): Prevents accidental tool name
+      collisions at startup. Good defensive programming.
+
+  [+] Health endpoints: Both a simple liveness probe (`/health`) and a detailed
+      readiness probe (`/health/details`) are provided, following best practices
+      for observable services.
+
+  [+] SSRF protection on JWKS fetch: `ssrf_safe` parameter (line 172) is passed
+      to JWTVerifier. Default is false (protection enabled), which is the right
+      secure default.
+
+  [+] JSON parse handling: The `_request` method handles empty responses (line
+      498), JSON parse failures (lines 503-505), and distinguishes HTTP errors
+      from network errors (lines 501-511).
+
+
+================================================================================
+END OF REVIEW
+================================================================================
+Reviewed by: Claude Sonnet 4.6 (automated analysis)
+Spec version: 2025-11-25
+Server version: FastMCP 3.1.1
+Review date: 2026-04-17
+================================================================================

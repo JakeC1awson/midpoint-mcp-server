@@ -1,0 +1,2238 @@
+MidPoint MCP Test Transcript
+Generated at: 2026-04-07 09:11:53
+
+Execution mode
+{
+  "mcp_test_mode": "python"
+}
+
+Resolved connection
+{
+  "base_url": "http://localhost:8080/midpoint",
+  "verify_tls": false
+}
+
+Demo data summary
+{
+  "org": "mcp-demo-org-20260407091153",
+  "role": "mcp-demo-role-20260407091153",
+  "service": "mcp-demo-service-20260407091153",
+  "user": "mcp-demo-user-20260407091153"
+}
+
+Create/search org
+{
+  "created": true,
+  "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+  "response": {
+    "body": null,
+    "headers": {
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Connection": "close",
+      "Content-Length": "0",
+      "Date": "Tue, 07 Apr 2026 06:11:53 GMT",
+      "Expires": "0",
+      "Location": "http://localhost:8080/midpoint/ws/rest/orgs/c8bb279d-e4cf-4787-b481-bb10779adfc7",
+      "Pragma": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Served-By": "DefaultNode",
+      "X-XSS-Protection": "0"
+    },
+    "status": 201,
+    "url": "http://localhost:8080/midpoint/ws/rest/orgs"
+  }
+}
+
+Create/search service
+{
+  "created": true,
+  "oid": "badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+  "response": {
+    "body": null,
+    "headers": {
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Connection": "close",
+      "Content-Length": "0",
+      "Date": "Tue, 07 Apr 2026 06:11:53 GMT",
+      "Expires": "0",
+      "Location": "http://localhost:8080/midpoint/ws/rest/services/badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+      "Pragma": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Served-By": "DefaultNode",
+      "X-XSS-Protection": "0"
+    },
+    "status": 201,
+    "url": "http://localhost:8080/midpoint/ws/rest/services"
+  }
+}
+
+Create/search role
+{
+  "created": true,
+  "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+  "response": {
+    "body": null,
+    "headers": {
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Connection": "close",
+      "Content-Length": "0",
+      "Date": "Tue, 07 Apr 2026 06:11:53 GMT",
+      "Expires": "0",
+      "Location": "http://localhost:8080/midpoint/ws/rest/roles/ae509158-c755-4bfb-8b15-1f7cf83dde89",
+      "Pragma": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Served-By": "DefaultNode",
+      "X-XSS-Protection": "0"
+    },
+    "status": 201,
+    "url": "http://localhost:8080/midpoint/ws/rest/roles"
+  }
+}
+
+Create/search user
+{
+  "created": true,
+  "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+  "response": {
+    "body": null,
+    "headers": {
+      "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+      "Connection": "close",
+      "Content-Length": "0",
+      "Date": "Tue, 07 Apr 2026 06:11:53 GMT",
+      "Expires": "0",
+      "Location": "http://localhost:8080/midpoint/ws/rest/users/80cce395-d383-4fac-9d13-085cc303ec59",
+      "Pragma": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Served-By": "DefaultNode",
+      "X-XSS-Protection": "0"
+    },
+    "status": 201,
+    "url": "http://localhost:8080/midpoint/ws/rest/users"
+  }
+}
+
+MCP initialize request
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "method": "initialize",
+  "params": {
+    "capabilities": {},
+    "clientInfo": {
+      "name": "midpoint-mcp-tester",
+      "version": "1.0"
+    },
+    "protocolVersion": "2024-11-05"
+  }
+}
+
+MCP initialize response
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "capabilities": {
+      "experimental": {},
+      "extensions": {
+        "io.modelcontextprotocol/ui": {}
+      },
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "listChanged": false,
+        "subscribe": false
+      },
+      "tools": {
+        "listChanged": true
+      }
+    },
+    "instructions": "Provides read-only MidPoint REST access for object GET, collection list, endpoint search operations, and human-friendly object summaries. Prefer the describe tools for end-user answers and the raw tools for full JSON. Configure MIDPOINT_BASE_URL, MIDPOINT_USERNAME, and MIDPOINT_PASSWORD in the server environment. Optional HTTP authentication can be enabled with MIDPOINT_MCP_AUTH_MODE.",
+    "protocolVersion": "2024-11-05",
+    "serverInfo": {
+      "name": "midpoint-mcp",
+      "version": "3.1.1"
+    }
+  }
+}
+
+Health check request
+{
+  "id": 101,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {},
+    "name": "midpoint_health_check"
+  }
+}
+
+Health check response
+{
+  "id": 101,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "MidPoint REST API is healthy at http://localhost:8080/midpoint.",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "MidPoint REST API is healthy at http://localhost:8080/midpoint."
+    }
+  }
+}
+
+Health check user-facing text
+MidPoint REST API is healthy at http://localhost:8080/midpoint.
+
+Function test: get user by name request
+{
+  "id": 2,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "endpoint": "users",
+      "name": "mcp-demo-user-20260407091153"
+    },
+    "name": "midpoint_get_objects_by_name"
+  }
+}
+
+Function test: get user by name response
+{
+  "id": 2,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"endpoint\":\"users\",\"name\":\"mcp-demo-user-20260407091153\",\"matchMode\":\"exact\",\"queryText\":\"name = \\\"mcp-demo-user-20260407091153\\\"\",\"searchResultCount\":1,\"returnedResultCount\":1,\"truncated\":false,\"matches\":[{\"status\":200,\"headers\":{\"X-Served-By\":\"DefaultNode\",\"X-Content-Type-Options\":\"nosniff\",\"X-XSS-Protection\":\"0\",\"Cache-Control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"Pragma\":\"no-cache\",\"Expires\":\"0\",\"X-Frame-Options\":\"DENY\",\"Content-Type\":\"application/json\",\"Transfer-Encoding\":\"chunked\",\"Date\":\"Tue, 07 Apr 2026 06:11:55 GMT\",\"Connection\":\"close\"},\"body\":{\"user\":{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":3,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.378Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.360Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"version\":\"1\",\"name\":\"mcp-demo-user-20260407091153\",\"parentOrgRef\":{\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"operationExecution\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":15,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:11:54.398Z\",\"operation\":{\"objectDelta\":{\"changeType\":\"add\",\"objectType\":\"c:UserType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000488},\"objectName\":\"mcp-demo-user-20260407091153\"},\"status\":\"success\",\"initiatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"assignment\":[{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":4,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.378Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.360Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":5,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:11:54.359Z\"}}},\"@id\":1,\"targetRef\":{\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":6,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.378Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.360Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":7,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:11:54.359Z\"}}},\"@id\":2,\"targetRef\":{\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}}],\"iteration\":0,\"iterationToken\":\"\",\"roleMembershipRef\":[{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":8,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.372Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":9,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true}}}},\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":10,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.372Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":[{\"@id\":11,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true},{\"@id\":12,\"segmentOrder\":2,\"inducementId\":2,\"targetRef\":{\"oid\":\"badba2de-8c4e-48ab-9845-ea41d9c5c9ae\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},\"matchingOrder\":true}]}}},\"oid\":\"badba2de-8c4e-48ab-9845-ea41d9c5c9ae\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":13,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.372Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":14,\"segmentOrder\":1,\"assignmentId\":2,\"targetRef\":{\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"matchingOrder\":true}}}},\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"}],\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:11:54.366Z\"},\"emailAddress\":\"mcp-demo-user-20260407091153@example.com\",\"fullName\":\"MCP Demo User\",\"givenName\":\"Mcp\",\"familyName\":\"Demo\"}},\"request\":{\"method\":\"GET\",\"url\":\"http://localhost:8080/midpoint/ws/rest/users/80cce395-d383-4fac-9d13-085cc303ec59?options=raw\"}}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "endpoint": "users",
+      "matchMode": "exact",
+      "matches": [
+        {
+          "body": {
+            "user": {
+              "@metadata": {
+                "@id": 3,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:11:54.360Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:11:54.378Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:11:54.366Z"
+              },
+              "assignment": [
+                {
+                  "@id": 1,
+                  "@metadata": {
+                    "@id": 4,
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:11:54.360Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 5,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:11:54.359Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:11:54.378Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                    "relation": "org:default",
+                    "type": "c:RoleType"
+                  }
+                },
+                {
+                  "@id": 2,
+                  "@metadata": {
+                    "@id": 6,
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:11:54.360Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 7,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:11:54.359Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:11:54.378Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                    "relation": "org:default",
+                    "type": "c:OrgType"
+                  }
+                }
+              ],
+              "emailAddress": "mcp-demo-user-20260407091153@example.com",
+              "familyName": "Demo",
+              "fullName": "MCP Demo User",
+              "givenName": "Mcp",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-user-20260407091153",
+              "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+              "operationExecution": {
+                "@id": 15,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000488
+                  },
+                  "objectDelta": {
+                    "changeType": "add",
+                    "objectType": "c:UserType"
+                  },
+                  "objectName": "mcp-demo-user-20260407091153"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:11:54.398Z"
+              },
+              "parentOrgRef": {
+                "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                "relation": "org:default",
+                "type": "c:OrgType"
+              },
+              "roleMembershipRef": [
+                {
+                  "@metadata": {
+                    "@id": 8,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 9,
+                          "assignmentId": 1,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                            "relation": "org:default",
+                            "type": "c:RoleType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:54.372Z"
+                    }
+                  },
+                  "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                  "relation": "org:default",
+                  "type": "c:RoleType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 10,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": [
+                          {
+                            "@id": 11,
+                            "assignmentId": 1,
+                            "matchingOrder": true,
+                            "segmentOrder": 1,
+                            "targetRef": {
+                              "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                              "relation": "org:default",
+                              "type": "c:RoleType"
+                            }
+                          },
+                          {
+                            "@id": 12,
+                            "inducementId": 2,
+                            "matchingOrder": true,
+                            "segmentOrder": 2,
+                            "targetRef": {
+                              "oid": "badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+                              "relation": "org:default",
+                              "type": "c:ServiceType"
+                            }
+                          }
+                        ],
+                        "sourceRef": {
+                          "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:54.372Z"
+                    }
+                  },
+                  "oid": "badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+                  "relation": "org:default",
+                  "type": "c:ServiceType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 13,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 14,
+                          "assignmentId": 2,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                            "relation": "org:default",
+                            "type": "c:OrgType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:54.372Z"
+                    }
+                  },
+                  "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                  "relation": "org:default",
+                  "type": "c:OrgType"
+                }
+              ],
+              "version": "1"
+            }
+          },
+          "headers": {
+            "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+            "Connection": "close",
+            "Content-Type": "application/json",
+            "Date": "Tue, 07 Apr 2026 06:11:55 GMT",
+            "Expires": "0",
+            "Pragma": "no-cache",
+            "Transfer-Encoding": "chunked",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "X-Served-By": "DefaultNode",
+            "X-XSS-Protection": "0"
+          },
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/midpoint/ws/rest/users/80cce395-d383-4fac-9d13-085cc303ec59?options=raw"
+          },
+          "status": 200
+        }
+      ],
+      "name": "mcp-demo-user-20260407091153",
+      "queryText": "name = \"mcp-demo-user-20260407091153\"",
+      "returnedResultCount": 1,
+      "searchResultCount": 1,
+      "truncated": false
+    }
+  }
+}
+
+Function test: get role by oid request
+{
+  "id": 3,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "endpoint": "roles",
+      "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89"
+    },
+    "name": "midpoint_get_object"
+  }
+}
+
+Function test: get role by oid response
+{
+  "id": 3,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"status\":200,\"headers\":{\"X-Served-By\":\"DefaultNode\",\"X-Content-Type-Options\":\"nosniff\",\"X-XSS-Protection\":\"0\",\"Cache-Control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"Pragma\":\"no-cache\",\"Expires\":\"0\",\"X-Frame-Options\":\"DENY\",\"Content-Type\":\"application/json\",\"Transfer-Encoding\":\"chunked\",\"Date\":\"Tue, 07 Apr 2026 06:11:55 GMT\",\"Connection\":\"close\"},\"body\":{\"role\":{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":1,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.230Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.220Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"version\":\"1\",\"name\":\"mcp-demo-role-20260407091153\",\"operationExecution\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":3,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:11:54.245Z\",\"operation\":{\"objectDelta\":{\"changeType\":\"add\",\"objectType\":\"c:RoleType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000474},\"objectName\":\"mcp-demo-role-20260407091153\"},\"status\":\"success\",\"initiatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"iteration\":0,\"iterationToken\":\"\",\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:11:54.225Z\"},\"displayName\":\"mcp-demo-role-20260407091153\",\"inducement\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":2,\"targetRef\":{\"oid\":\"badba2de-8c4e-48ab-9845-ea41d9c5c9ae\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"}}}},\"request\":{\"method\":\"GET\",\"url\":\"http://localhost:8080/midpoint/ws/rest/roles/ae509158-c755-4bfb-8b15-1f7cf83dde89?options=raw\"}}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "body": {
+        "role": {
+          "@metadata": {
+            "@id": 1,
+            "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+            "process": {
+              "requestTimestamp": "2026-04-07T06:11:54.220Z",
+              "requestorRef": {
+                "oid": "00000000-0000-0000-0000-000000000002",
+                "relation": "org:default",
+                "type": "c:UserType"
+              }
+            },
+            "storage": {
+              "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+              "createTimestamp": "2026-04-07T06:11:54.230Z",
+              "creatorRef": {
+                "oid": "00000000-0000-0000-0000-000000000002",
+                "relation": "org:default",
+                "type": "c:UserType"
+              }
+            }
+          },
+          "activation": {
+            "effectiveStatus": "enabled",
+            "enableTimestamp": "2026-04-07T06:11:54.225Z"
+          },
+          "displayName": "mcp-demo-role-20260407091153",
+          "inducement": {
+            "@id": 2,
+            "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+            "targetRef": {
+              "oid": "badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+              "relation": "org:default",
+              "type": "c:ServiceType"
+            }
+          },
+          "iteration": 0,
+          "iterationToken": "",
+          "name": "mcp-demo-role-20260407091153",
+          "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+          "operationExecution": {
+            "@id": 3,
+            "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+            "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+            "initiatorRef": {
+              "oid": "00000000-0000-0000-0000-000000000002",
+              "relation": "org:default",
+              "type": "c:UserType"
+            },
+            "operation": {
+              "executionResult": {
+                "importance": "normal",
+                "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                "status": "success",
+                "token": 1000000000000000474
+              },
+              "objectDelta": {
+                "changeType": "add",
+                "objectType": "c:RoleType"
+              },
+              "objectName": "mcp-demo-role-20260407091153"
+            },
+            "recordType": "simple",
+            "status": "success",
+            "timestamp": "2026-04-07T06:11:54.245Z"
+          },
+          "version": "1"
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "application/json",
+        "Date": "Tue, 07 Apr 2026 06:11:55 GMT",
+        "Expires": "0",
+        "Pragma": "no-cache",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-Served-By": "DefaultNode",
+        "X-XSS-Protection": "0"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/midpoint/ws/rest/roles/ae509158-c755-4bfb-8b15-1f7cf83dde89?options=raw"
+      },
+      "status": 200
+    }
+  }
+}
+
+Function test: search names with prefix request
+{
+  "id": 4,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "endpoint": "users",
+      "query_text": "name startsWith \"mcp-demo-user\""
+    },
+    "name": "midpoint_search_objects"
+  }
+}
+
+Function test: search names with prefix response
+{
+  "id": 4,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"status\":200,\"headers\":{\"X-Served-By\":\"DefaultNode\",\"X-Content-Type-Options\":\"nosniff\",\"X-XSS-Protection\":\"0\",\"Cache-Control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"Pragma\":\"no-cache\",\"Expires\":\"0\",\"X-Frame-Options\":\"DENY\",\"Content-Type\":\"application/json\",\"Transfer-Encoding\":\"chunked\",\"Date\":\"Tue, 07 Apr 2026 06:11:55 GMT\",\"Connection\":\"close\"},\"body\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"object\":{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/api-types-3\",\"@type\":\"http://midpoint.evolveum.com/xml/ns/public/common/api-types-3#ObjectListType\",\"object\":[{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:UserType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":3,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.826Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:00:19.795Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113\",\"version\":\"1\",\"name\":\"mcp-demo-user-20260407090019\",\"parentOrgRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"8a79f3de-d07b-40b6-afd0-3eff8207bb35\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"operationExecution\":{\"@id\":15,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:00:19.857Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:UserType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000235},\"objectName\":\"mcp-demo-user-20260407090019\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"assignment\":[{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":4,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.826Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:00:19.795Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":5,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:00:19.795Z\"}}},\"@id\":1,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}},{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":6,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.826Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:00:19.795Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":7,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:00:19.795Z\"}}},\"@id\":2,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"8a79f3de-d07b-40b6-afd0-3eff8207bb35\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}}],\"iteration\":0,\"iterationToken\":\"\",\"roleMembershipRef\":[{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":8,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.814Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":9,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true}}}},\"oid\":\"d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":10,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.814Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":[{\"@id\":11,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true},{\"@id\":12,\"segmentOrder\":2,\"inducementId\":2,\"targetRef\":{\"oid\":\"1c4de378-8918-422d-9a7b-676f1f92f0e7\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},\"matchingOrder\":true}]}}},\"oid\":\"1c4de378-8918-422d-9a7b-676f1f92f0e7\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":13,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.814Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":14,\"segmentOrder\":1,\"assignmentId\":2,\"targetRef\":{\"oid\":\"8a79f3de-d07b-40b6-afd0-3eff8207bb35\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"matchingOrder\":true}}}},\"oid\":\"8a79f3de-d07b-40b6-afd0-3eff8207bb35\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"}],\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:00:19.801Z\"},\"emailAddress\":\"mcp-demo-user-20260407090019@example.com\",\"fullName\":\"MCP Demo User\",\"givenName\":\"Mcp\",\"familyName\":\"Demo\"},{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:UserType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":3,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.645Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:10:38.624Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"e2f7e6b1-481f-41c4-b4b4-040a30657ca3\",\"version\":\"1\",\"name\":\"mcp-demo-user-20260407091038\",\"parentOrgRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"ef6b68e9-bc2f-433f-9671-c09bba01b68e\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"operationExecution\":{\"@id\":15,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:10:38.668Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:UserType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000370},\"objectName\":\"mcp-demo-user-20260407091038\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"assignment\":[{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":4,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.645Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:10:38.624Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":5,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:10:38.624Z\"}}},\"@id\":1,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"2d44e662-b90d-42ea-bd2b-e9e602037624\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}},{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":6,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.645Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:10:38.624Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":7,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:10:38.624Z\"}}},\"@id\":2,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"ef6b68e9-bc2f-433f-9671-c09bba01b68e\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}}],\"iteration\":0,\"iterationToken\":\"\",\"roleMembershipRef\":[{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":8,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.638Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"e2f7e6b1-481f-41c4-b4b4-040a30657ca3\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":9,\"segmentOrder\":1,\"assignmentId\":2,\"targetRef\":{\"oid\":\"ef6b68e9-bc2f-433f-9671-c09bba01b68e\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"matchingOrder\":true}}}},\"oid\":\"ef6b68e9-bc2f-433f-9671-c09bba01b68e\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":10,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.638Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"e2f7e6b1-481f-41c4-b4b4-040a30657ca3\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":11,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"2d44e662-b90d-42ea-bd2b-e9e602037624\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true}}}},\"oid\":\"2d44e662-b90d-42ea-bd2b-e9e602037624\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":12,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.638Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"e2f7e6b1-481f-41c4-b4b4-040a30657ca3\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":[{\"@id\":13,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"2d44e662-b90d-42ea-bd2b-e9e602037624\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true},{\"@id\":14,\"segmentOrder\":2,\"inducementId\":2,\"targetRef\":{\"oid\":\"0a2e965e-aca0-43b3-ad32-30bf3ccd902a\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},\"matchingOrder\":true}]}}},\"oid\":\"0a2e965e-aca0-43b3-ad32-30bf3ccd902a\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"}],\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:10:38.632Z\"},\"emailAddress\":\"mcp-demo-user-20260407091038@example.com\",\"fullName\":\"MCP Demo User\",\"givenName\":\"Mcp\",\"familyName\":\"Demo\"},{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:UserType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":3,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:24.214Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:24.200Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"e38698f4-d8cc-4371-abad-534265156c60\",\"version\":\"1\",\"name\":\"mcp-demo-user-20260407091123\",\"parentOrgRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"d7c9feb8-e648-4abf-ab5a-45aedf68094b\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"operationExecution\":{\"@id\":15,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:11:24.234Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:UserType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000429},\"objectName\":\"mcp-demo-user-20260407091123\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"assignment\":[{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":4,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:24.214Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:24.200Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":5,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:11:24.199Z\"}}},\"@id\":1,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"19672de8-10fb-4a97-882a-63378cc5f3f4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}},{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":6,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:24.214Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:24.200Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":7,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:11:24.199Z\"}}},\"@id\":2,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"d7c9feb8-e648-4abf-ab5a-45aedf68094b\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}}],\"iteration\":0,\"iterationToken\":\"\",\"roleMembershipRef\":[{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":8,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:24.209Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"e38698f4-d8cc-4371-abad-534265156c60\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":9,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"19672de8-10fb-4a97-882a-63378cc5f3f4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true}}}},\"oid\":\"19672de8-10fb-4a97-882a-63378cc5f3f4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":10,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:24.209Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"e38698f4-d8cc-4371-abad-534265156c60\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":[{\"@id\":11,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"19672de8-10fb-4a97-882a-63378cc5f3f4\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true},{\"@id\":12,\"segmentOrder\":2,\"inducementId\":2,\"targetRef\":{\"oid\":\"da712e2c-8ae6-4440-9e5f-be2886f4aaad\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},\"matchingOrder\":true}]}}},\"oid\":\"da712e2c-8ae6-4440-9e5f-be2886f4aaad\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":13,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:24.209Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"e38698f4-d8cc-4371-abad-534265156c60\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":14,\"segmentOrder\":1,\"assignmentId\":2,\"targetRef\":{\"oid\":\"d7c9feb8-e648-4abf-ab5a-45aedf68094b\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"matchingOrder\":true}}}},\"oid\":\"d7c9feb8-e648-4abf-ab5a-45aedf68094b\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"}],\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:11:24.205Z\"},\"emailAddress\":\"mcp-demo-user-20260407091123@example.com\",\"fullName\":\"MCP Demo User\",\"givenName\":\"Mcp\",\"familyName\":\"Demo\"},{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:UserType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":3,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.378Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.360Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"version\":\"1\",\"name\":\"mcp-demo-user-20260407091153\",\"parentOrgRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"operationExecution\":{\"@id\":15,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:11:54.398Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:UserType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000488},\"objectName\":\"mcp-demo-user-20260407091153\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"assignment\":[{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":4,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.378Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.360Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":5,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:11:54.359Z\"}}},\"@id\":1,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}},{\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":6,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.378Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:54.360Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}},\"provenance\":{\"acquisition\":{\"@id\":7,\"actorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\",\"timestamp\":\"2026-04-07T06:11:54.359Z\"}}},\"@id\":2,\"targetRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"activation\":{\"effectiveStatus\":\"enabled\"}}],\"iteration\":0,\"iterationToken\":\"\",\"roleMembershipRef\":[{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":13,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.372Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":14,\"segmentOrder\":1,\"assignmentId\":2,\"targetRef\":{\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},\"matchingOrder\":true}}}},\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"relation\":\"org:default\",\"type\":\"c:OrgType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":8,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.372Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":{\"@id\":9,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true}}}},\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@metadata\":{\"@id\":10,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:54.372Z\"},\"provenance\":{\"assignmentPath\":{\"sourceRef\":{\"oid\":\"80cce395-d383-4fac-9d13-085cc303ec59\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"segment\":[{\"@id\":11,\"segmentOrder\":1,\"assignmentId\":1,\"targetRef\":{\"oid\":\"ae509158-c755-4bfb-8b15-1f7cf83dde89\",\"relation\":\"org:default\",\"type\":\"c:RoleType\"},\"matchingOrder\":true},{\"@id\":12,\"segmentOrder\":2,\"inducementId\":2,\"targetRef\":{\"oid\":\"badba2de-8c4e-48ab-9845-ea41d9c5c9ae\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"},\"matchingOrder\":true}]}}},\"oid\":\"badba2de-8c4e-48ab-9845-ea41d9c5c9ae\",\"relation\":\"org:default\",\"type\":\"c:ServiceType\"}],\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:11:54.366Z\"},\"emailAddress\":\"mcp-demo-user-20260407091153@example.com\",\"fullName\":\"MCP Demo User\",\"givenName\":\"Mcp\",\"familyName\":\"Demo\"}]}},\"request\":{\"method\":\"POST\",\"url\":\"http://localhost:8080/midpoint/ws/rest/users/search?options=raw\"}}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "body": {
+        "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+        "object": {
+          "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/api-types-3",
+          "@type": "http://midpoint.evolveum.com/xml/ns/public/common/api-types-3#ObjectListType",
+          "object": [
+            {
+              "@metadata": {
+                "@id": 3,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:00:19.795Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:00:19.826Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:UserType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:00:19.801Z"
+              },
+              "assignment": [
+                {
+                  "@id": 1,
+                  "@metadata": {
+                    "@id": 4,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:00:19.795Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 5,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:00:19.795Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:00:19.826Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4",
+                    "relation": "org:default",
+                    "type": "c:RoleType"
+                  }
+                },
+                {
+                  "@id": 2,
+                  "@metadata": {
+                    "@id": 6,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:00:19.795Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 7,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:00:19.795Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:00:19.826Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "8a79f3de-d07b-40b6-afd0-3eff8207bb35",
+                    "relation": "org:default",
+                    "type": "c:OrgType"
+                  }
+                }
+              ],
+              "emailAddress": "mcp-demo-user-20260407090019@example.com",
+              "familyName": "Demo",
+              "fullName": "MCP Demo User",
+              "givenName": "Mcp",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-user-20260407090019",
+              "oid": "4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113",
+              "operationExecution": {
+                "@id": 15,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000235
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:UserType"
+                  },
+                  "objectName": "mcp-demo-user-20260407090019"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:00:19.857Z"
+              },
+              "parentOrgRef": {
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "oid": "8a79f3de-d07b-40b6-afd0-3eff8207bb35",
+                "relation": "org:default",
+                "type": "c:OrgType"
+              },
+              "roleMembershipRef": [
+                {
+                  "@metadata": {
+                    "@id": 8,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 9,
+                          "assignmentId": 1,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4",
+                            "relation": "org:default",
+                            "type": "c:RoleType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:00:19.814Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4",
+                  "relation": "org:default",
+                  "type": "c:RoleType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 10,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": [
+                          {
+                            "@id": 11,
+                            "assignmentId": 1,
+                            "matchingOrder": true,
+                            "segmentOrder": 1,
+                            "targetRef": {
+                              "oid": "d1b88189-3d2f-46c3-9747-3c5a5bcbb7d4",
+                              "relation": "org:default",
+                              "type": "c:RoleType"
+                            }
+                          },
+                          {
+                            "@id": 12,
+                            "inducementId": 2,
+                            "matchingOrder": true,
+                            "segmentOrder": 2,
+                            "targetRef": {
+                              "oid": "1c4de378-8918-422d-9a7b-676f1f92f0e7",
+                              "relation": "org:default",
+                              "type": "c:ServiceType"
+                            }
+                          }
+                        ],
+                        "sourceRef": {
+                          "oid": "4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:00:19.814Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "1c4de378-8918-422d-9a7b-676f1f92f0e7",
+                  "relation": "org:default",
+                  "type": "c:ServiceType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 13,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 14,
+                          "assignmentId": 2,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "8a79f3de-d07b-40b6-afd0-3eff8207bb35",
+                            "relation": "org:default",
+                            "type": "c:OrgType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "4d6f4c20-c1e0-4a9f-b1b4-10a10f0a4113",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:00:19.814Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "8a79f3de-d07b-40b6-afd0-3eff8207bb35",
+                  "relation": "org:default",
+                  "type": "c:OrgType"
+                }
+              ],
+              "version": "1"
+            },
+            {
+              "@metadata": {
+                "@id": 3,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:10:38.624Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:10:38.645Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:UserType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:10:38.632Z"
+              },
+              "assignment": [
+                {
+                  "@id": 1,
+                  "@metadata": {
+                    "@id": 4,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:10:38.624Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 5,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:10:38.624Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:10:38.645Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "2d44e662-b90d-42ea-bd2b-e9e602037624",
+                    "relation": "org:default",
+                    "type": "c:RoleType"
+                  }
+                },
+                {
+                  "@id": 2,
+                  "@metadata": {
+                    "@id": 6,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:10:38.624Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 7,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:10:38.624Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:10:38.645Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "ef6b68e9-bc2f-433f-9671-c09bba01b68e",
+                    "relation": "org:default",
+                    "type": "c:OrgType"
+                  }
+                }
+              ],
+              "emailAddress": "mcp-demo-user-20260407091038@example.com",
+              "familyName": "Demo",
+              "fullName": "MCP Demo User",
+              "givenName": "Mcp",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-user-20260407091038",
+              "oid": "e2f7e6b1-481f-41c4-b4b4-040a30657ca3",
+              "operationExecution": {
+                "@id": 15,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000370
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:UserType"
+                  },
+                  "objectName": "mcp-demo-user-20260407091038"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:10:38.668Z"
+              },
+              "parentOrgRef": {
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "oid": "ef6b68e9-bc2f-433f-9671-c09bba01b68e",
+                "relation": "org:default",
+                "type": "c:OrgType"
+              },
+              "roleMembershipRef": [
+                {
+                  "@metadata": {
+                    "@id": 8,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 9,
+                          "assignmentId": 2,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "ef6b68e9-bc2f-433f-9671-c09bba01b68e",
+                            "relation": "org:default",
+                            "type": "c:OrgType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "e2f7e6b1-481f-41c4-b4b4-040a30657ca3",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:10:38.638Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "ef6b68e9-bc2f-433f-9671-c09bba01b68e",
+                  "relation": "org:default",
+                  "type": "c:OrgType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 10,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 11,
+                          "assignmentId": 1,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "2d44e662-b90d-42ea-bd2b-e9e602037624",
+                            "relation": "org:default",
+                            "type": "c:RoleType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "e2f7e6b1-481f-41c4-b4b4-040a30657ca3",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:10:38.638Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "2d44e662-b90d-42ea-bd2b-e9e602037624",
+                  "relation": "org:default",
+                  "type": "c:RoleType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 12,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": [
+                          {
+                            "@id": 13,
+                            "assignmentId": 1,
+                            "matchingOrder": true,
+                            "segmentOrder": 1,
+                            "targetRef": {
+                              "oid": "2d44e662-b90d-42ea-bd2b-e9e602037624",
+                              "relation": "org:default",
+                              "type": "c:RoleType"
+                            }
+                          },
+                          {
+                            "@id": 14,
+                            "inducementId": 2,
+                            "matchingOrder": true,
+                            "segmentOrder": 2,
+                            "targetRef": {
+                              "oid": "0a2e965e-aca0-43b3-ad32-30bf3ccd902a",
+                              "relation": "org:default",
+                              "type": "c:ServiceType"
+                            }
+                          }
+                        ],
+                        "sourceRef": {
+                          "oid": "e2f7e6b1-481f-41c4-b4b4-040a30657ca3",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:10:38.638Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "0a2e965e-aca0-43b3-ad32-30bf3ccd902a",
+                  "relation": "org:default",
+                  "type": "c:ServiceType"
+                }
+              ],
+              "version": "1"
+            },
+            {
+              "@metadata": {
+                "@id": 3,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:11:24.200Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:11:24.214Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:UserType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:11:24.205Z"
+              },
+              "assignment": [
+                {
+                  "@id": 1,
+                  "@metadata": {
+                    "@id": 4,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:11:24.200Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 5,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:11:24.199Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:11:24.214Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "19672de8-10fb-4a97-882a-63378cc5f3f4",
+                    "relation": "org:default",
+                    "type": "c:RoleType"
+                  }
+                },
+                {
+                  "@id": 2,
+                  "@metadata": {
+                    "@id": 6,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:11:24.200Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 7,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:11:24.199Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:11:24.214Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "d7c9feb8-e648-4abf-ab5a-45aedf68094b",
+                    "relation": "org:default",
+                    "type": "c:OrgType"
+                  }
+                }
+              ],
+              "emailAddress": "mcp-demo-user-20260407091123@example.com",
+              "familyName": "Demo",
+              "fullName": "MCP Demo User",
+              "givenName": "Mcp",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-user-20260407091123",
+              "oid": "e38698f4-d8cc-4371-abad-534265156c60",
+              "operationExecution": {
+                "@id": 15,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000429
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:UserType"
+                  },
+                  "objectName": "mcp-demo-user-20260407091123"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:11:24.234Z"
+              },
+              "parentOrgRef": {
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "oid": "d7c9feb8-e648-4abf-ab5a-45aedf68094b",
+                "relation": "org:default",
+                "type": "c:OrgType"
+              },
+              "roleMembershipRef": [
+                {
+                  "@metadata": {
+                    "@id": 8,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 9,
+                          "assignmentId": 1,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "19672de8-10fb-4a97-882a-63378cc5f3f4",
+                            "relation": "org:default",
+                            "type": "c:RoleType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "e38698f4-d8cc-4371-abad-534265156c60",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:24.209Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "19672de8-10fb-4a97-882a-63378cc5f3f4",
+                  "relation": "org:default",
+                  "type": "c:RoleType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 10,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": [
+                          {
+                            "@id": 11,
+                            "assignmentId": 1,
+                            "matchingOrder": true,
+                            "segmentOrder": 1,
+                            "targetRef": {
+                              "oid": "19672de8-10fb-4a97-882a-63378cc5f3f4",
+                              "relation": "org:default",
+                              "type": "c:RoleType"
+                            }
+                          },
+                          {
+                            "@id": 12,
+                            "inducementId": 2,
+                            "matchingOrder": true,
+                            "segmentOrder": 2,
+                            "targetRef": {
+                              "oid": "da712e2c-8ae6-4440-9e5f-be2886f4aaad",
+                              "relation": "org:default",
+                              "type": "c:ServiceType"
+                            }
+                          }
+                        ],
+                        "sourceRef": {
+                          "oid": "e38698f4-d8cc-4371-abad-534265156c60",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:24.209Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "da712e2c-8ae6-4440-9e5f-be2886f4aaad",
+                  "relation": "org:default",
+                  "type": "c:ServiceType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 13,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 14,
+                          "assignmentId": 2,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "d7c9feb8-e648-4abf-ab5a-45aedf68094b",
+                            "relation": "org:default",
+                            "type": "c:OrgType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "e38698f4-d8cc-4371-abad-534265156c60",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:24.209Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "d7c9feb8-e648-4abf-ab5a-45aedf68094b",
+                  "relation": "org:default",
+                  "type": "c:OrgType"
+                }
+              ],
+              "version": "1"
+            },
+            {
+              "@metadata": {
+                "@id": 3,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:11:54.360Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:11:54.378Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:UserType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:11:54.366Z"
+              },
+              "assignment": [
+                {
+                  "@id": 1,
+                  "@metadata": {
+                    "@id": 4,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:11:54.360Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 5,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:11:54.359Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:11:54.378Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                    "relation": "org:default",
+                    "type": "c:RoleType"
+                  }
+                },
+                {
+                  "@id": 2,
+                  "@metadata": {
+                    "@id": 6,
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "process": {
+                      "requestTimestamp": "2026-04-07T06:11:54.360Z",
+                      "requestorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    },
+                    "provenance": {
+                      "acquisition": {
+                        "@id": 7,
+                        "actorRef": {
+                          "oid": "00000000-0000-0000-0000-000000000002",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        },
+                        "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                        "timestamp": "2026-04-07T06:11:54.359Z"
+                      }
+                    },
+                    "storage": {
+                      "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                      "createTimestamp": "2026-04-07T06:11:54.378Z",
+                      "creatorRef": {
+                        "oid": "00000000-0000-0000-0000-000000000002",
+                        "relation": "org:default",
+                        "type": "c:UserType"
+                      }
+                    }
+                  },
+                  "activation": {
+                    "effectiveStatus": "enabled"
+                  },
+                  "targetRef": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                    "relation": "org:default",
+                    "type": "c:OrgType"
+                  }
+                }
+              ],
+              "emailAddress": "mcp-demo-user-20260407091153@example.com",
+              "familyName": "Demo",
+              "fullName": "MCP Demo User",
+              "givenName": "Mcp",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-user-20260407091153",
+              "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+              "operationExecution": {
+                "@id": 15,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000488
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:UserType"
+                  },
+                  "objectName": "mcp-demo-user-20260407091153"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:11:54.398Z"
+              },
+              "parentOrgRef": {
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                "relation": "org:default",
+                "type": "c:OrgType"
+              },
+              "roleMembershipRef": [
+                {
+                  "@metadata": {
+                    "@id": 13,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 14,
+                          "assignmentId": 2,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                            "relation": "org:default",
+                            "type": "c:OrgType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:54.372Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+                  "relation": "org:default",
+                  "type": "c:OrgType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 8,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": {
+                          "@id": 9,
+                          "assignmentId": 1,
+                          "matchingOrder": true,
+                          "segmentOrder": 1,
+                          "targetRef": {
+                            "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                            "relation": "org:default",
+                            "type": "c:RoleType"
+                          }
+                        },
+                        "sourceRef": {
+                          "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:54.372Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                  "relation": "org:default",
+                  "type": "c:RoleType"
+                },
+                {
+                  "@metadata": {
+                    "@id": 10,
+                    "provenance": {
+                      "assignmentPath": {
+                        "segment": [
+                          {
+                            "@id": 11,
+                            "assignmentId": 1,
+                            "matchingOrder": true,
+                            "segmentOrder": 1,
+                            "targetRef": {
+                              "oid": "ae509158-c755-4bfb-8b15-1f7cf83dde89",
+                              "relation": "org:default",
+                              "type": "c:RoleType"
+                            }
+                          },
+                          {
+                            "@id": 12,
+                            "inducementId": 2,
+                            "matchingOrder": true,
+                            "segmentOrder": 2,
+                            "targetRef": {
+                              "oid": "badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+                              "relation": "org:default",
+                              "type": "c:ServiceType"
+                            }
+                          }
+                        ],
+                        "sourceRef": {
+                          "oid": "80cce395-d383-4fac-9d13-085cc303ec59",
+                          "relation": "org:default",
+                          "type": "c:UserType"
+                        }
+                      }
+                    },
+                    "storage": {
+                      "createTimestamp": "2026-04-07T06:11:54.372Z"
+                    }
+                  },
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "badba2de-8c4e-48ab-9845-ea41d9c5c9ae",
+                  "relation": "org:default",
+                  "type": "c:ServiceType"
+                }
+              ],
+              "version": "1"
+            }
+          ]
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "application/json",
+        "Date": "Tue, 07 Apr 2026 06:11:55 GMT",
+        "Expires": "0",
+        "Pragma": "no-cache",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-Served-By": "DefaultNode",
+        "X-XSS-Protection": "0"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/midpoint/ws/rest/users/search?options=raw"
+      },
+      "status": 200
+    }
+  }
+}
+
+Function test: list orgs request
+{
+  "id": 5,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "endpoint": "orgs"
+    },
+    "name": "midpoint_list_objects"
+  }
+}
+
+Function test: list orgs response
+{
+  "id": 5,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"status\":200,\"headers\":{\"X-Served-By\":\"DefaultNode\",\"X-Content-Type-Options\":\"nosniff\",\"X-XSS-Protection\":\"0\",\"Cache-Control\":\"no-cache, no-store, max-age=0, must-revalidate\",\"Pragma\":\"no-cache\",\"Expires\":\"0\",\"X-Frame-Options\":\"DENY\",\"Content-Type\":\"application/json\",\"Transfer-Encoding\":\"chunked\",\"Date\":\"Tue, 07 Apr 2026 06:11:55 GMT\",\"Connection\":\"close\"},\"body\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"object\":{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/api-types-3\",\"@type\":\"http://midpoint.evolveum.com/xml/ns/public/common/api-types-3#ObjectListType\",\"object\":[{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:OrgType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":1,\"storage\":{\"createTimestamp\":\"2026-04-07T06:00:19.317Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:00:19.178Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"8a79f3de-d07b-40b6-afd0-3eff8207bb35\",\"version\":\"1\",\"name\":\"mcp-demo-org-20260407090019\",\"operationExecution\":{\"@id\":2,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:00:19.359Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:OrgType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000193},\"objectName\":\"mcp-demo-org-20260407090019\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"iteration\":0,\"iterationToken\":\"\",\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:00:19.206Z\"},\"displayName\":\"mcp-demo-org-20260407090019\"},{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:OrgType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":1,\"storage\":{\"createTimestamp\":\"2026-04-07T06:10:38.202Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:10:38.181Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"ef6b68e9-bc2f-433f-9671-c09bba01b68e\",\"version\":\"1\",\"name\":\"mcp-demo-org-20260407091038\",\"operationExecution\":{\"@id\":2,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:10:38.216Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:OrgType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000328},\"objectName\":\"mcp-demo-org-20260407091038\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"iteration\":0,\"iterationToken\":\"\",\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:10:38.185Z\"},\"displayName\":\"mcp-demo-org-20260407091038\"},{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:OrgType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":1,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:23.798Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:23.789Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"d7c9feb8-e648-4abf-ab5a-45aedf68094b\",\"version\":\"1\",\"name\":\"mcp-demo-org-20260407091123\",\"operationExecution\":{\"@id\":2,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:11:23.812Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:OrgType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000387},\"objectName\":\"mcp-demo-org-20260407091123\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"iteration\":0,\"iterationToken\":\"\",\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:11:23.793Z\"},\"displayName\":\"mcp-demo-org-20260407091123\"},{\"@ns\":\"http://midpoint.evolveum.com/xml/ns/public/common/common-3\",\"@type\":\"c:OrgType\",\"@metadata\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"@id\":1,\"storage\":{\"createTimestamp\":\"2026-04-07T06:11:53.981Z\",\"creatorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"createChannel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"process\":{\"requestTimestamp\":\"2026-04-07T06:11:53.960Z\",\"requestorRef\":{\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"}}},\"oid\":\"c8bb279d-e4cf-4787-b481-bb10779adfc7\",\"version\":\"1\",\"name\":\"mcp-demo-org-20260407091153\",\"operationExecution\":{\"@id\":2,\"recordType\":\"simple\",\"timestamp\":\"2026-04-07T06:11:53.995Z\",\"operation\":{\"objectDelta\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"changeType\":\"add\",\"objectType\":\"c:OrgType\"},\"executionResult\":{\"operation\":\"com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta\",\"status\":\"success\",\"importance\":\"normal\",\"token\":1000000000000000446},\"objectName\":\"mcp-demo-org-20260407091153\"},\"status\":\"success\",\"initiatorRef\":{\"@ns\":\"http://prism.evolveum.com/xml/ns/public/types-3\",\"oid\":\"00000000-0000-0000-0000-000000000002\",\"relation\":\"org:default\",\"type\":\"c:UserType\"},\"channel\":\"http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest\"},\"iteration\":0,\"iterationToken\":\"\",\"activation\":{\"effectiveStatus\":\"enabled\",\"enableTimestamp\":\"2026-04-07T06:11:53.964Z\"},\"displayName\":\"mcp-demo-org-20260407091153\"}]}},\"request\":{\"method\":\"GET\",\"url\":\"http://localhost:8080/midpoint/ws/rest/orgs?options=raw\"}}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "body": {
+        "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+        "object": {
+          "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/api-types-3",
+          "@type": "http://midpoint.evolveum.com/xml/ns/public/common/api-types-3#ObjectListType",
+          "object": [
+            {
+              "@metadata": {
+                "@id": 1,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:00:19.178Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:00:19.317Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:OrgType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:00:19.206Z"
+              },
+              "displayName": "mcp-demo-org-20260407090019",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-org-20260407090019",
+              "oid": "8a79f3de-d07b-40b6-afd0-3eff8207bb35",
+              "operationExecution": {
+                "@id": 2,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000193
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:OrgType"
+                  },
+                  "objectName": "mcp-demo-org-20260407090019"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:00:19.359Z"
+              },
+              "version": "1"
+            },
+            {
+              "@metadata": {
+                "@id": 1,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:10:38.181Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:10:38.202Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:OrgType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:10:38.185Z"
+              },
+              "displayName": "mcp-demo-org-20260407091038",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-org-20260407091038",
+              "oid": "ef6b68e9-bc2f-433f-9671-c09bba01b68e",
+              "operationExecution": {
+                "@id": 2,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000328
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:OrgType"
+                  },
+                  "objectName": "mcp-demo-org-20260407091038"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:10:38.216Z"
+              },
+              "version": "1"
+            },
+            {
+              "@metadata": {
+                "@id": 1,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:11:23.789Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:11:23.798Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:OrgType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:11:23.793Z"
+              },
+              "displayName": "mcp-demo-org-20260407091123",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-org-20260407091123",
+              "oid": "d7c9feb8-e648-4abf-ab5a-45aedf68094b",
+              "operationExecution": {
+                "@id": 2,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000387
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:OrgType"
+                  },
+                  "objectName": "mcp-demo-org-20260407091123"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:11:23.812Z"
+              },
+              "version": "1"
+            },
+            {
+              "@metadata": {
+                "@id": 1,
+                "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                "process": {
+                  "requestTimestamp": "2026-04-07T06:11:53.960Z",
+                  "requestorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                },
+                "storage": {
+                  "createChannel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                  "createTimestamp": "2026-04-07T06:11:53.981Z",
+                  "creatorRef": {
+                    "oid": "00000000-0000-0000-0000-000000000002",
+                    "relation": "org:default",
+                    "type": "c:UserType"
+                  }
+                }
+              },
+              "@ns": "http://midpoint.evolveum.com/xml/ns/public/common/common-3",
+              "@type": "c:OrgType",
+              "activation": {
+                "effectiveStatus": "enabled",
+                "enableTimestamp": "2026-04-07T06:11:53.964Z"
+              },
+              "displayName": "mcp-demo-org-20260407091153",
+              "iteration": 0,
+              "iterationToken": "",
+              "name": "mcp-demo-org-20260407091153",
+              "oid": "c8bb279d-e4cf-4787-b481-bb10779adfc7",
+              "operationExecution": {
+                "@id": 2,
+                "channel": "http://midpoint.evolveum.com/xml/ns/public/common/channels-3#rest",
+                "initiatorRef": {
+                  "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                  "oid": "00000000-0000-0000-0000-000000000002",
+                  "relation": "org:default",
+                  "type": "c:UserType"
+                },
+                "operation": {
+                  "executionResult": {
+                    "importance": "normal",
+                    "operation": "com.evolveum.midpoint.model.impl.lens.ChangeExecutor.executeDelta",
+                    "status": "success",
+                    "token": 1000000000000000446
+                  },
+                  "objectDelta": {
+                    "@ns": "http://prism.evolveum.com/xml/ns/public/types-3",
+                    "changeType": "add",
+                    "objectType": "c:OrgType"
+                  },
+                  "objectName": "mcp-demo-org-20260407091153"
+                },
+                "recordType": "simple",
+                "status": "success",
+                "timestamp": "2026-04-07T06:11:53.995Z"
+              },
+              "version": "1"
+            }
+          ]
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+        "Connection": "close",
+        "Content-Type": "application/json",
+        "Date": "Tue, 07 Apr 2026 06:11:55 GMT",
+        "Expires": "0",
+        "Pragma": "no-cache",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-Served-By": "DefaultNode",
+        "X-XSS-Protection": "0"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/midpoint/ws/rest/orgs?options=raw"
+      },
+      "status": 200
+    }
+  }
+}
+
+Natural language request: "Show me the user named mcp-demo-user-20260407091153 with all assignments and memberships."
+
+
+Mapped MCP request
+{
+  "id": 6,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "name": "mcp-demo-user-20260407091153"
+    },
+    "name": "midpoint_describe_user_access"
+  }
+}
+
+MCP response
+{
+  "id": 6,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "User 'mcp-demo-user-20260407091153'\nOID: 80cce395-d383-4fac-9d13-085cc303ec59\nFull name: MCP Demo User\nEmail: mcp-demo-user-20260407091153@example.com\nEffective status: enabled\nAssignments:\n- c:RoleType ae509158-c755-4bfb-8b15-1f7cf83dde89 (org:default)\n- c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)\nEffective memberships:\n- c:RoleType ae509158-c755-4bfb-8b15-1f7cf83dde89 (org:default)\n- c:ServiceType badba2de-8c4e-48ab-9845-ea41d9c5c9ae (org:default)\n- c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)\nParent org: c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "User 'mcp-demo-user-20260407091153'\nOID: 80cce395-d383-4fac-9d13-085cc303ec59\nFull name: MCP Demo User\nEmail: mcp-demo-user-20260407091153@example.com\nEffective status: enabled\nAssignments:\n- c:RoleType ae509158-c755-4bfb-8b15-1f7cf83dde89 (org:default)\n- c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)\nEffective memberships:\n- c:RoleType ae509158-c755-4bfb-8b15-1f7cf83dde89 (org:default)\n- c:ServiceType badba2de-8c4e-48ab-9845-ea41d9c5c9ae (org:default)\n- c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)\nParent org: c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)"
+    }
+  }
+}
+
+User-facing text
+User 'mcp-demo-user-20260407091153'
+OID: 80cce395-d383-4fac-9d13-085cc303ec59
+Full name: MCP Demo User
+Email: mcp-demo-user-20260407091153@example.com
+Effective status: enabled
+Assignments:
+- c:RoleType ae509158-c755-4bfb-8b15-1f7cf83dde89 (org:default)
+- c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)
+Effective memberships:
+- c:RoleType ae509158-c755-4bfb-8b15-1f7cf83dde89 (org:default)
+- c:ServiceType badba2de-8c4e-48ab-9845-ea41d9c5c9ae (org:default)
+- c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)
+Parent org: c:OrgType c8bb279d-e4cf-4787-b481-bb10779adfc7 (org:default)
+
+Natural language request: "Find the role called mcp-demo-role-20260407091153 and show its inducements."
+
+
+Mapped MCP request
+{
+  "id": 7,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "endpoint": "roles",
+      "name": "mcp-demo-role-20260407091153"
+    },
+    "name": "midpoint_describe_object_by_name"
+  }
+}
+
+MCP response
+{
+  "id": 7,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "Role 'mcp-demo-role-20260407091153'\nOID: ae509158-c755-4bfb-8b15-1f7cf83dde89\nDisplay name: mcp-demo-role-20260407091153\nEffective status: enabled\nInducements:\n- c:ServiceType badba2de-8c4e-48ab-9845-ea41d9c5c9ae (org:default)",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "Role 'mcp-demo-role-20260407091153'\nOID: ae509158-c755-4bfb-8b15-1f7cf83dde89\nDisplay name: mcp-demo-role-20260407091153\nEffective status: enabled\nInducements:\n- c:ServiceType badba2de-8c4e-48ab-9845-ea41d9c5c9ae (org:default)"
+    }
+  }
+}
+
+User-facing text
+Role 'mcp-demo-role-20260407091153'
+OID: ae509158-c755-4bfb-8b15-1f7cf83dde89
+Display name: mcp-demo-role-20260407091153
+Effective status: enabled
+Inducements:
+- c:ServiceType badba2de-8c4e-48ab-9845-ea41d9c5c9ae (org:default)
+
+Natural language request: "List org objects whose names start with mcp-demo-org."
+
+
+Mapped MCP request
+{
+  "id": 8,
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "arguments": {
+      "endpoint": "orgs",
+      "match_mode": "startsWith",
+      "max_results": 10,
+      "name": "mcp-demo-org"
+    },
+    "name": "midpoint_describe_object_by_name"
+  }
+}
+
+MCP response
+{
+  "id": 8,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "Org 'mcp-demo-org-20260407090019'\nOID: 8a79f3de-d07b-40b6-afd0-3eff8207bb35\nDisplay name: mcp-demo-org-20260407090019\nEffective status: enabled\nAdditional matches found: 3",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "Org 'mcp-demo-org-20260407090019'\nOID: 8a79f3de-d07b-40b6-afd0-3eff8207bb35\nDisplay name: mcp-demo-org-20260407090019\nEffective status: enabled\nAdditional matches found: 3"
+    }
+  }
+}
+
+User-facing text
+Org 'mcp-demo-org-20260407090019'
+OID: 8a79f3de-d07b-40b6-afd0-3eff8207bb35
+Display name: mcp-demo-org-20260407090019
+Effective status: enabled
+Additional matches found: 3

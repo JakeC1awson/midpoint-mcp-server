@@ -9,7 +9,7 @@ Do your own due diligence before using this MCP server in any real environment. 
 
 Read-only MCP server for MidPoint IDM 4.10 REST object endpoints.
 
-This implementation is built with Python FastMCP 3.1.1.
+This implementation is built with Python FastMCP 3.2.4.
 
 It is built directly from the MidPoint REST patterns documented here:
 

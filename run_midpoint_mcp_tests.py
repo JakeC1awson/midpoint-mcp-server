@@ -351,6 +351,8 @@ def run_tests(config: Dict[str, Any]) -> List[str]:
             "MIDPOINT_USERNAME": config["username"],
             "MIDPOINT_PASSWORD": config["password"],
             "MIDPOINT_VERIFY_TLS": "true" if config["verify_tls"] else "false",
+            "MIDPOINT_MCP_TRANSPORT": "stdio",
+            "MIDPOINT_MCP_AUTH_MODE": "none",
         }
     )
     session_command = [sys.executable, str(SERVER_PATH)]

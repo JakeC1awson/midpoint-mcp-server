@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python run_midpoint_mcp_tests.py)"
+    ]
+  }
+}

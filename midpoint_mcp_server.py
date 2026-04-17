@@ -5,12 +5,15 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import os
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
@@ -480,6 +483,7 @@ class MidPointClient:
             data = json.dumps(body).encode("utf-8")
             headers["Content-Type"] = "application/json"
 
+        logger.info("MidPoint REST %s %s", method, url)
         request = urllib.request.Request(url=url, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(

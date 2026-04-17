@@ -22,7 +22,7 @@ The server focuses on reading objects and returning the full JSON payload that M
 
 ## Status
 
-- Current FastMCP version: `3.1.1`
+- Current FastMCP version: `3.2.4`
 - Supported transports: `stdio`, HTTP, direct HTTPS
 - Recommended transport for IDEs and remote clients: HTTP
 

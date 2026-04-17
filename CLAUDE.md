@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A read-only MCP server for MidPoint IDM 4.10, built with FastMCP 3.1.1. The entire server lives in one file: `midpoint_mcp_server.py`. The only runtime dependency is `fastmcp==3.1.1`.
 
+# Compliance
+MCP server should be compliant with https://modelcontextprotocol.io/specification/2025-11-25 and all the subdocuments included into the spec.
+
+
 ## Setup and run
 
 ```bash
@@ -92,6 +96,48 @@ Two custom HTTP routes are also registered: `GET /health` (plain text "OK") and 
 
 `build_auth_provider()` reads `MIDPOINT_MCP_AUTH_MODE` and returns `None`, a `JWTVerifier`, an `OIDCProxy`, or a `MultiAuth` wrapping both. Auth objects are passed to the `FastMCP` constructor. Authentication is silently skipped for `stdio` transport.
 
+**Supported `MIDPOINT_MCP_AUTH_MODE` values:**
+
+| Value | Aliases | Behaviour |
+|---|---|---|
+| `none` (default) | `off`, `disabled` | No authentication — FastMCP accepts all connections. Use this when the server sits behind a reverse proxy that handles auth. |
+| `jwt` | — | Validates Bearer tokens against a JWKS endpoint or static public key. |
+| `oidc` | `oidc-proxy`, `oidc_proxy` | Full OIDC Authorization Code flow proxied through FastMCP. Works with any standards-compliant OIDC provider (Keycloak, Okta, Auth0, Azure AD, Google, etc.) by pointing `MIDPOINT_MCP_AUTH_OIDC_CONFIG_URL` at the provider's discovery document (`/.well-known/openid-configuration`). |
+| `oidc+jwt` | `hybrid`, `multi`, `oidc-jwt` | OIDC proxy for interactive flows **and** JWT validation for service accounts. |
+
+**Proxy-fronted deployment (auth handled upstream):**
+
+When a reverse proxy (nginx, Envoy, API Gateway, etc.) authenticates requests before they reach this server, set `MIDPOINT_MCP_AUTH_MODE=none` (or omit the variable entirely — it defaults to `none`). FastMCP will not inspect or require any `Authorization` header.
+
+**OIDC provider configuration variables:**
+
+| Variable | Required | Description |
+|---|---|---|
+| `MIDPOINT_MCP_AUTH_OIDC_CONFIG_URL` | yes | OIDC discovery document URL (`/.well-known/openid-configuration`) |
+| `MIDPOINT_MCP_AUTH_CLIENT_ID` | yes | OAuth2 client ID registered with the IDP |
+| `MIDPOINT_MCP_AUTH_CLIENT_SECRET` | yes | OAuth2 client secret |
+| `MIDPOINT_MCP_PUBLIC_BASE_URL` | yes | Public base URL of this server (used for redirect URI construction) |
+| `MIDPOINT_MCP_AUTH_AUDIENCE` | no | Expected token audience (IDP-specific) |
+| `MIDPOINT_MCP_AUTH_REDIRECT_PATH` | no | Override the OAuth2 redirect path |
+| `MIDPOINT_MCP_AUTH_ALLOWED_CLIENT_REDIRECT_URIS` | no | Comma-separated list of allowed post-auth redirect URIs |
+| `MIDPOINT_MCP_AUTH_TOKEN_ENDPOINT_AUTH_METHOD` | no | Token endpoint auth method (e.g. `client_secret_post`) |
+| `MIDPOINT_MCP_AUTH_REQUIRED_SCOPES` | no | Comma-separated list of scopes to require |
+| `MIDPOINT_MCP_AUTH_REQUIRE_CONSENT` | no | Whether to require authorization consent (default `true`) |
+| `MIDPOINT_MCP_AUTH_VERIFY_ID_TOKEN` | no | Whether to verify the OIDC ID token (default `false`) |
+| `MIDPOINT_MCP_AUTH_EXTRA_AUTHORIZE_PARAMS_JSON` | no | JSON object of extra params to append to the authorization request (for IDP-specific extensions) |
+| `MIDPOINT_MCP_AUTH_EXTRA_TOKEN_PARAMS_JSON` | no | JSON object of extra params to append to the token request |
+
+**JWT-only configuration variables:**
+
+| Variable | Required | Description |
+|---|---|---|
+| `MIDPOINT_MCP_AUTH_JWKS_URI` | one of two | JWKS endpoint URL (mutually exclusive with `MIDPOINT_MCP_AUTH_PUBLIC_KEY`) |
+| `MIDPOINT_MCP_AUTH_PUBLIC_KEY` | one of two | Static PEM public key (mutually exclusive with `MIDPOINT_MCP_AUTH_JWKS_URI`) |
+| `MIDPOINT_MCP_AUTH_ISSUER` | no | Expected token issuer(s), comma-separated |
+| `MIDPOINT_MCP_AUTH_AUDIENCE` | no | Expected token audience |
+| `MIDPOINT_MCP_AUTH_ALGORITHM` | no | JWT signing algorithm override |
+| `MIDPOINT_MCP_AUTH_SSRF_SAFE` | no | Skip SSRF protection on JWKS fetch (default `false`) |
+
 ### Transport selection (`__main__`)
 
 - `stdio` — calls `mcp.run()` directly; auth must be `none`
@@ -101,3 +147,5 @@ Two custom HTTP routes are also registered: `GET /health` (plain text "OK") and 
 ### Summary helpers
 
 `summarize_object()` dispatches to `summarize_user_object()`, `summarize_role_object()`, or `summarize_generic_object()`. These are used only by the `describe_*` tools.
+
+

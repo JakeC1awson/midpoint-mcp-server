@@ -25,10 +25,6 @@ The server focuses on reading objects and returning the full JSON payload that M
 - Current FastMCP version: `3.1.1`
 - Supported transports: `stdio`, HTTP, direct HTTPS
 - Recommended transport for IDEs and remote clients: HTTP
-- Verified artifacts:
-  - local integration transcript: `generated/mcp_test_results.txt`
-  - Docker integration transcript: `generated/mcp_test_results_docker.txt`
-  - architecture review: `mcp_architecture_review.txt`
 
 ## Features
 
